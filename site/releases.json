@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.1.0-beta.25",
+    "date": "2026-12-09",
+    "platforms": "Windows and Linux",
+    "url": "https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.25",
+    "summary": [
+      "New image copies are read with local OCR, and carousel search finds words inside them.",
+      "Settings can turn Image OCR off, scan existing images on request, or clear recognized text.",
+      "Selected text, images and files paste into chat composers with one click; Ctrl+E keeps its options.",
+      "The history database upgrades to schema v6, which older builds cannot open. No automated or interactive tests were run; functional acceptance is left to manual testing."
+    ]
+  },
+  {
     "version": "0.1.0-beta.24",
     "date": "2026-11-13",
     "platforms": "Windows and Linux",
