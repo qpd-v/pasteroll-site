@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.1.0-beta.26",
+    "date": "2026-12-10",
+    "platforms": "Windows and Linux",
+    "url": "https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.26",
+    "summary": [
+      "Multi-paste saves each batch in history with text and image previews. Select the batch and click a destination to paste its text and images again.",
+      "Replay last batch and Edit last batch in the carousel menu let you reorder clips, remove clips or swap in a revised prompt.",
+      "On Windows, mixed batches paste into Google Antigravity as text followed by each image.",
+      "Saved batches keep full-resolution images in encrypted history. Batches saved by earlier preview builds paste thumbnail-sized images."
+    ]
+  },
+  {
     "version": "0.1.0-beta.25",
     "date": "2026-12-09",
     "platforms": "Windows and Linux",
