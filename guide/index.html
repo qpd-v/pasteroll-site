@@ -28,7 +28,7 @@
         <img src="/assets/favicon-64.png" width="30" height="30" alt="">
         <span>pasteroll</span>
       </a>
-      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.28</a>
     </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
@@ -71,7 +71,7 @@
     <section id="getting-started">
       <h2>1. From installer to your first paste</h2>
       <ol class="steps-list">
-        <li><strong>Install &amp; start Pasteroll.</strong> Run <code>pasteroll-0.1.0-beta.27-windows-x64-setup.exe</code> on Windows, or <code>./install.sh</code> / <code>dpkg -i</code> on Linux X11.</li>
+        <li><strong>Install &amp; start Pasteroll.</strong> Run <code>pasteroll-0.1.0-beta.28-windows-x64-setup.exe</code> on Windows, or <code>./install.sh</code> / <code>dpkg -i</code> on Linux X11.</li>
         <li><strong>Copy normally.</strong> Text, file lists, and screenshots up to 68 MP / 64 MB are encrypted into local history automatically (password-manager copies are skipped).</li>
         <li><strong>Open at the pointer.</strong> Hold <kbd>Ctrl</kbd>+<kbd>Shift</kbd> and middle-click anywhere (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> in GNOME keyboard mode).</li>
         <li><strong>Scroll, select, paste.</strong> Roll the wheel or type to search, optionally drag across part of a text preview, and click your destination or press <kbd>Enter</kbd>.</li>
@@ -134,14 +134,14 @@
 
     <section id="windows">
       <h2>3. Windows Setup, Portable mode &amp; signed updates</h2>
-      <p>Run <code>pasteroll-0.1.0-beta.27-windows-x64-setup.exe</code>. <strong>Only for me</strong> is the default and installs under <code>%LOCALAPPDATA%\Programs\Pasteroll</code> without elevation; <strong>For all users</strong> requests UAC for Program Files. Start menu shortcut defaults on; desktop shortcut and start-at-sign-in default off.</p>
+      <p>Run <code>pasteroll-0.1.0-beta.28-windows-x64-setup.exe</code>. <strong>Only for me</strong> is the default and installs under <code>%LOCALAPPDATA%\Programs\Pasteroll</code> without elevation; <strong>For all users</strong> requests UAC for Program Files. Start menu shortcut defaults on; desktop shortcut and start-at-sign-in default off.</p>
       <div class="code-block">
         <span class="code-label">Unattended / Silent Setup flags</span>
-        <button class="copy" type="button" data-copy=".\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART">Copy</button>
-        <pre><code>.\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART
-.\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /ALLUSERS /NORESTART</code></pre>
+        <button class="copy" type="button" data-copy=".\pasteroll-0.1.0-beta.28-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART">Copy</button>
+        <pre><code>.\pasteroll-0.1.0-beta.28-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART
+.\pasteroll-0.1.0-beta.28-windows-x64-setup.exe /VERYSILENT /ALLUSERS /NORESTART</code></pre>
       </div>
-      <p><strong>Portable mode:</strong> extract <code>pasteroll-0.1.0-beta.27-windows-x64-portable.zip</code> and run <code>pasteroll.exe</code>. Its empty <code>portable.txt</code> keeps all data in <code>.\data</code>.</p>
+      <p><strong>Portable mode:</strong> extract <code>pasteroll-0.1.0-beta.28-windows-x64-portable.zip</code> and run <code>pasteroll.exe</code>. Its empty <code>portable.txt</code> keeps all data in <code>.\data</code>.</p>
       <p><strong>In-app updates:</strong> enable <em>Check for updates</em> in Settings or right-click the tray icon → <em>Check for updates</em>. Clicking <em>Download and install</em> verifies the ECDSA P-256 signature on <code>update-manifest.txt</code> and the file's SHA-256 hash before upgrading in place.</p>
     </section>
 
@@ -190,25 +190,21 @@ pasteroll run</code></pre>
 
     <section id="agents">
       <h2>9. MCP agent setup</h2>
-      <p>On currently published builds (Windows <code>0.1.0-beta.27</code> / Linux <code>0.1.0-beta.26</code>), MCP is off by default but the default allowlist includes <code>Main</code>. Always inspect permissions, disable sharing, remove <code>Main</code>, select only your intended roll, and verify with <code>pasteroll brain status</code> before enabling:</p>
+      <p>On currently published builds (Windows <code>0.1.0-beta.28</code> / Linux <code>0.1.0-beta.26</code>), MCP is off by default but the default allowlist includes <code>Main</code>. Always inspect permissions, disable sharing, remove <code>Main</code>, select only your intended roll, and verify with <code>pasteroll brain status</code> before enabling:</p>
       <div class="code-block">
-        <span class="code-label">Safe first-run sequence (published beta.27 / beta.26)</span>
-        <button class="copy" type="button" data-copy="pasteroll brain status
-pasteroll brain off
-pasteroll brain remove Main
-pasteroll brain add Work
+        <span class="code-label">Enable &amp; inspect MCP (Windows beta.28+ · zero rolls shared by default)</span>
+        <button class="copy" type="button" data-copy="pasteroll brain on
 pasteroll brain status
-pasteroll brain on
 pasteroll mcp-config">Copy</button>
-        <pre><code>pasteroll brain status
-pasteroll brain off
-pasteroll brain remove Main
-pasteroll brain add Work
-pasteroll brain status
+        <pre><code># Windows beta.28+: enabling shares 0 clips; press Ctrl+Shift+A in the carousel to share chosen items.
 pasteroll brain on
-pasteroll mcp-config</code></pre>
+pasteroll brain status
+pasteroll mcp-config
+
+# Linux beta.26 (preselects Main): remove Main before enabling:
+# pasteroll brain off &amp;&amp; pasteroll brain remove Main &amp;&amp; pasteroll brain add Work &amp;&amp; pasteroll brain on</code></pre>
       </div>
-      <p>See the dedicated <a href="/agents/">Agents &amp; MCP setup guide</a> for Codex, Claude Code, OpenCode, and ChatGPT desktop STDIO configuration, tool limits, revocation, and upcoming <code>0.1.0-beta.28</code> temporary handoffs.</p>
+      <p>See the dedicated <a href="/agents/">Agents &amp; MCP setup guide</a> for Codex, Claude Code, OpenCode, and ChatGPT desktop STDIO configuration, temporary 30-minute handoffs, local secret protection, tool limits, and immediate revocation.</p>
     </section>
 
     <section id="cli">
@@ -297,7 +293,7 @@ pasteroll key-import --in recovery.key     # restore key on another machine/acco
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.28</code> · Published 2026-12-20 · Dual-licensed under MIT or Apache-2.0</p>
       <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>

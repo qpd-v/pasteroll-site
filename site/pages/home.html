@@ -233,13 +233,13 @@
   <div class="shell split-2">
     <div>
       <p class="eyebrow">Optional Local MCP Server</p>
-      <h2>Let Codex, Claude Code, OpenCode, or ChatGPT desktop read only what you choose</h2>
-      <p class="lede"><code>pasteroll mcp</code> is built into the same executable—no companion daemon, no open TCP port, and off by default.</p>
+      <h2>Give your coding agent the clips you choose</h2>
+      <p class="lede"><code>pasteroll mcp</code> is built into the same executable—no companion daemon, no open TCP port, and off by default with zero shared clips.</p>
       <ul class="checks">
-        <li><strong>Strictly read-only:</strong> exposes read-only tools over local stdio. No tool can write, copy, paste, or delete clipboard history.</li>
-        <li><strong>Review sources first (beta.27/26 caveat):</strong> published <code>0.1.0-beta.27</code> (Windows) and <code>0.1.0-beta.26</code> (Linux) preselect <code>Main</code> in default config—remove <code>Main</code> and verify with <code>pasteroll brain status</code> before enabling.</li>
-        <li><strong>Pictures off by default:</strong> text length and clip counts are capped; images require explicit opt-in.</li>
-        <li><strong>Clear trust boundary:</strong> Pasteroll sends nothing over the network for MCP, though any connected client may send shared results to its model provider.</li>
+        <li><strong>Temporary encrypted handoffs (Windows <code>beta.28</code>):</strong> select clips or a saved Batch and press <kbd>Ctrl+Shift+A</kbd> (<em>Share with agent…</em>) to freeze an encrypted 30-minute handoff—no rolls needed.</li>
+        <li><strong>Local credential protection:</strong> detects and withholds likely API keys, JWTs, private keys, and passwords from MCP reads without altering your history.</li>
+        <li><strong>Separate opt-in for paths, OCR &amp; pictures:</strong> defaults strictly to text and file names only; clear anytime without affecting ordinary clipboard history.</li>
+        <li><strong>Linux <code>beta.26</code> note:</strong> Linux packages still preselect <code>Main</code>—remove <code>Main</code> before enabling on Linux. Any connected client may send shared results to its model provider.</li>
       </ul>
       <p class="note"><a class="text-link" href="/agents/">Full agent setup, tool reference &amp; safety guide →</a> · <a class="text-link" href="/privacy/#agents">MCP privacy model →</a></p>
     </div>

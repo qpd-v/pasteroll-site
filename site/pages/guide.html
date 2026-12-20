@@ -148,23 +148,19 @@ pasteroll run</code></pre>
       <h2>9. MCP agent setup</h2>
       <p>On currently published builds (Windows <code>{{windows_setup_ver}}</code> / Linux <code>{{linux_archive_ver}}</code>), MCP is off by default but the default allowlist includes <code>Main</code>. Always inspect permissions, disable sharing, remove <code>Main</code>, select only your intended roll, and verify with <code>pasteroll brain status</code> before enabling:</p>
       <div class="code-block">
-        <span class="code-label">Safe first-run sequence (published beta.27 / beta.26)</span>
-        <button class="copy" type="button" data-copy="pasteroll brain status
-pasteroll brain off
-pasteroll brain remove Main
-pasteroll brain add Work
+        <span class="code-label">Enable &amp; inspect MCP (Windows beta.28+ · zero rolls shared by default)</span>
+        <button class="copy" type="button" data-copy="pasteroll brain on
 pasteroll brain status
-pasteroll brain on
 pasteroll mcp-config">Copy</button>
-        <pre><code>pasteroll brain status
-pasteroll brain off
-pasteroll brain remove Main
-pasteroll brain add Work
-pasteroll brain status
+        <pre><code># Windows beta.28+: enabling shares 0 clips; press Ctrl+Shift+A in the carousel to share chosen items.
 pasteroll brain on
-pasteroll mcp-config</code></pre>
+pasteroll brain status
+pasteroll mcp-config
+
+# Linux beta.26 (preselects Main): remove Main before enabling:
+# pasteroll brain off &amp;&amp; pasteroll brain remove Main &amp;&amp; pasteroll brain add Work &amp;&amp; pasteroll brain on</code></pre>
       </div>
-      <p>See the dedicated <a href="/agents/">Agents &amp; MCP setup guide</a> for Codex, Claude Code, OpenCode, and ChatGPT desktop STDIO configuration, tool limits, revocation, and upcoming <code>0.1.0-beta.28</code> temporary handoffs.</p>
+      <p>See the dedicated <a href="/agents/">Agents &amp; MCP setup guide</a> for Codex, Claude Code, OpenCode, and ChatGPT desktop STDIO configuration, temporary 30-minute handoffs, local secret protection, tool limits, and immediate revocation.</p>
     </section>
 
     <section id="cli">

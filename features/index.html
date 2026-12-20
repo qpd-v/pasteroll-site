@@ -28,7 +28,7 @@
         <img src="/assets/favicon-64.png" width="30" height="30" alt="">
         <span>pasteroll</span>
       </a>
-      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.28</a>
     </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
@@ -193,12 +193,12 @@
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">05 · Local Coding Agent Integration</p>
-      <h2>Read-only stdio MCP server for curated context rolls</h2>
-      <p>Instead of pasting the same architecture notes, error traces, or file lists across Claude Code, Codex, and OpenCode sessions, move them into a shared roll (such as <code>Work</code>) and let each harness query it locally over stdio.</p>
+      <h2>Read-only stdio MCP server with encrypted temporary handoffs</h2>
+      <p>Select an error trace, file list, or screenshots in the carousel and press <kbd>Ctrl+Shift+A</kbd> (<strong>Share with agent…</strong>) on Windows <code>beta.28</code> to freeze a 30-minute encrypted handoff for Claude Code, Codex, OpenCode, or ChatGPT desktop—without maintaining rolls or exposing the rest of your clipboard.</p>
       <ul class="checks">
-        <li><strong>Four read-only tools:</strong> <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code> (published <code>beta.27</code>/<code>beta.26</code>; upcoming <code>beta.28</code> adds <code>brain_list</code> and temporary 30-minute handoffs).</li>
-        <li><strong>Concurrent access via SQLite WAL:</strong> multiple coding agents can query the encrypted database simultaneously without locking the UI or opening network sockets.</li>
-        <li><strong>Review sources before enabling:</strong> remove <code>Main</code> on published <code>beta.27</code>/<code>beta.26</code> builds so only your curated roll is shared.</li>
+        <li><strong>Five read-only tools (Windows <code>beta.28</code>):</strong> <code>brain_status</code>, <code>brain_list</code>, <code>brain_search</code> (multi-word AND across text/filenames/OCR), <code>brain_get</code> (single or multi-ID), and <code>brain_read</code>.</li>
+        <li><strong>Zero-default &amp; secret protection:</strong> enabling Agent access alone shares 0 clips; likely credentials are withheld locally before matching or formatting.</li>
+        <li><strong>Concurrent access via SQLite WAL:</strong> multiple coding agents can query the encrypted database simultaneously without locking the UI or opening network sockets. (Linux <code>beta.26</code> still uses legacy rolls—remove <code>Main</code> before enabling on Linux.)</li>
       </ul>
       <a class="text-link" href="/agents/">Agent setup, permissions &amp; tool reference <span aria-hidden="true">→</span></a>
     </div>
@@ -206,11 +206,11 @@
       <table>
         <thead><tr><th>MCP Tool / Setting</th><th>Behavior &amp; Safety Cap</th></tr></thead>
         <tbody>
-          <tr><td class="mono-cell">brain_status</td><td>Lists shared roll names, clip counts &amp; active size limits</td></tr>
-          <tr><td class="mono-cell">brain_read</td><td>Reads newest clips from a shared roll (capped by <code>max_clips</code>)</td></tr>
-          <tr><td class="mono-cell">brain_search</td><td>Case-insensitive search restricted strictly to shared rolls</td></tr>
-          <tr><td class="mono-cell">brain_get</td><td>Fetches one clip by ID; refuses any ID outside shared rolls</td></tr>
-          <tr><td class="mono-cell">include_images</td><td><code>false</code> by default; requires explicit opt-in &amp; <code>max_image_kb</code> fit</td></tr>
+          <tr><td class="mono-cell">brain_status</td><td>Reports enabled/paused state, active handoff expiry &amp; limits (0 leaks when off)</td></tr>
+          <tr><td class="mono-cell">brain_list</td><td>Bounded metadata &amp; optional short previews (never PNG bytes; defaults to handoff)</td></tr>
+          <tr><td class="mono-cell">brain_search</td><td>Multi-word AND search across authorized text, file names &amp; opted-in OCR</td></tr>
+          <tr><td class="mono-cell">brain_get</td><td>Fetches 1–10 authorized items by ID within clip &amp; total response budgets</td></tr>
+          <tr><td class="mono-cell">redact_secrets</td><td><code>true</code> by default; withholds likely tokens, keys &amp; passwords locally</td></tr>
         </tbody>
       </table>
     </div>
@@ -251,7 +251,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.28</code> · Published 2026-12-20 · Dual-licensed under MIT or Apache-2.0</p>
       <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>

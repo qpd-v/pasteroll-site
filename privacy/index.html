@@ -28,7 +28,7 @@
         <img src="/assets/favicon-64.png" width="30" height="30" alt="">
         <span>pasteroll</span>
       </a>
-      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.28</a>
     </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
@@ -134,12 +134,12 @@
         <h2 id="saved-batches">Saved batches, temporary attachment files &amp; local OCR</h2>
         <p><strong>Saved batches:</strong> Multi-paste records a Batch entry in <code>history.db</code> sealed with the same XChaCha20-Poly1305 encryption as regular clips, counting toward your size limits. File-list clips store paths and read the original files on disk when pasted.</p>
         <p><strong>Attachment cache:</strong> Receiving apps expect real files on disk for multi-image attachment pastes, so Pasteroll writes temporary PNGs into the private <code>paste-cache</code> directory (unencrypted PNGs so the target app can read them; batches older than 7 days are deleted when preparing a new batch).</p>
-        <p id="image-ocr"><strong>Local OCR:</strong> Image recognition runs strictly on your machine (Windows Media OCR or local Tesseract via pipe on Linux). Recognized text is stored encrypted alongside the clip, is never exposed to MCP agents, and can be disabled or wiped in Settings.</p>
+        <p id="image-ocr"><strong>Local OCR:</strong> Image recognition runs strictly on your machine (Windows Media OCR or local Tesseract via pipe on Linux). Recognized text is stored encrypted alongside the clip, stays off for MCP unless explicitly opted in per handoff or setting, never triggers historical scans during agent reads, and can be disabled or wiped in Settings.</p>
       </section>
 
       <section id="agents">
         <h2>MCP coding agents: local stdio, external model providers</h2>
-        <p><code>pasteroll mcp</code> communicates solely over standard input/output with the coding harness that spawned it. It is off by default, defaults <code>include_images = false</code>, labels clipboard text as untrusted data, and exposes zero write/delete/clipboard-mutation tools. On published <code>beta.27</code> (Windows) and <code>beta.26</code> (Linux) builds, the default <code>[brain]</code> allowlist preselects <code>Main</code>—always remove <code>Main</code> and verify <code>pasteroll brain status</code> before enabling (see the <a href="/agents/">Agents &amp; MCP guide</a>). Remember that once Codex, Claude Code, OpenCode, or ChatGPT desktop reads a shared clip, that client may transmit the result to its cloud model provider just as if you had pasted it into chat.</p>
+        <p><code>pasteroll mcp</code> communicates solely over standard input/output with the coding harness that spawned it. On Windows <code>beta.28+</code>, fresh profiles start disabled with an empty roll allowlist (enabling alone shares 0 clips), upgraded legacy configs require explicit confirmation, temporary handoffs are frozen encrypted in SQLite with 30-minute expiry and local credential withholding, and all returned clip data is wrapped in <code>&lt;&lt;&lt;UNTRUSTED_CLIP_DATA&gt;&gt;&gt;</code> boundaries with zero write/paste/delete tools. (Linux <code>beta.26</code> packages still preselect <code>Main</code>—remove <code>Main</code> before enabling on Linux; see the <a href="/agents/">Agents &amp; MCP guide</a>.) Remember that once Codex, Claude Code, OpenCode, or ChatGPT desktop reads a shared clip, that client may transmit the result to its cloud model provider just as if you had pasted it into chat.</p>
         <p>For full cryptographic details, memory zeroization notes, and vulnerability disclosure instructions, read <a href="https://github.com/qpd-v/pasteroll/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md ↗</a> and <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>.</p>
       </section>
     </div>
@@ -197,7 +197,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.28</code> · Published 2026-12-20 · Dual-licensed under MIT or Apache-2.0</p>
       <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>

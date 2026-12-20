@@ -66,7 +66,7 @@ fails. Output directory remains `/`.
 Every push to `main` redeploys the site. The `_headers` file sets a strict CSP and
 allows local fonts with `font-src 'self'`. Assets are cached for a day.
 
-The site mirrors the `v0.1.0-beta.27` Windows packages and `v0.1.0-beta.26` Linux
+The site mirrors the `v0.1.0-beta.28` Windows packages and `v0.1.0-beta.26` Linux
 installation packages under `downloads/` so
 the download page remains usable when GitHub's release CDN is unavailable. The GitHub
 release remains canonical. Physical GNOME helper, login/lock, suspend and mixed-DPI

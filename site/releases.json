@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.1.0-beta.28",
+    "date": "2026-12-20",
+    "platforms": "Windows",
+    "url": "https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.28",
+    "summary": [
+      "Share chosen clips, Multi-paste selections, or saved Batches with coding agents via encrypted 30-minute temporary handoffs (Ctrl+Shift+A) without needing rolls.",
+      "New profiles start with Agent access off and zero shared rolls; upgraded configs pause legacy unversioned rolls until explicitly cleared or confirmed.",
+      "Local credential protection detects and withholds likely API tokens, JWTs, private keys, Bearer headers, connection strings, and password assignments without altering stored history.",
+      "Adds brain_list with metadata/previews, scope/time/kind/app/favorite filters, multi-word OCR search, multi-ID brain_get, total response budgets, Settings > Agent access, and Tray > Search shared items.",
+      "Windows-only release; Linux X11 and experimental GNOME 46 packages remain on 0.1.0-beta.26."
+    ]
+  },
+  {
     "version": "0.1.0-beta.27",
     "date": "2026-12-19",
     "platforms": "Windows",

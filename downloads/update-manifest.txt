@@ -1,4 +1,4 @@
 pasteroll-update-manifest 1
-version 0.1.0-beta.27
-setup pasteroll-0.1.0-beta.27-windows-x64-setup.exe 4934052 4bf095b219502a89ec5926dc1af146c552296b00285339b14160f89685fc7b9d
-exe pasteroll-0.1.0-beta.27-windows-x64.exe 6974464 54db9ee3c2ef7576de481fee34e3a3a23c64dfa8f9315bf7b7467be2ac9751d8
+version 0.1.0-beta.28
+setup pasteroll-0.1.0-beta.28-windows-x64-setup.exe 5030087 9a8f70f7f34d0f67294ec9ab1e879af77afce639d0fc0d694548b1ff8e41ebfb
+exe pasteroll-0.1.0-beta.28-windows-x64.exe 7298048 c1f7211fd105907663e3ddda6fe95525c430b7cddfe7c13ccab1cb768350c4ce

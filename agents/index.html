@@ -28,7 +28,7 @@
         <img src="/assets/favicon-64.png" width="30" height="30" alt="">
         <span>pasteroll</span>
       </a>
-      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.28</a>
     </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
@@ -45,11 +45,11 @@
 <main id="main"><section class="page-hero compact">
   <div class="shell">
     <p class="eyebrow">Local Read-Only MCP Server · Off by Default</p>
-    <h1>Share chosen clipboard items with your coding agent</h1>
-    <p class="lede">Pasteroll includes a local, read-only MCP server (<code>pasteroll mcp</code>) over stdio—no network listener, no cloud sync, and no write or paste tools. Review your allowed sources before turning it on so the rest of your clipboard history stays private.</p>
+    <h1>Give your coding agent the clips you choose</h1>
+    <p class="lede">Select an error message and two screenshots, then share them with your agent. Pasteroll keeps the rest of your clipboard history private from its MCP tools.</p>
     <div class="callout">
-      <strong>Important for currently published builds (Windows <code>0.1.0-beta.27</code> / Linux <code>0.1.0-beta.26</code>)</strong>
-      <p>The currently published beta disables MCP by default, but its default <code>[brain]</code> allowlist preselects <code>Main</code>. Running <code>pasteroll brain on</code> alone exposes your <code>Main</code> roll. Follow the safe checklist below to inspect permissions, keep sharing off, remove <code>Main</code>, add only a dedicated roll (such as <code>Work</code>), verify with <code>pasteroll brain status</code>, and only then enable. Upcoming <code>0.1.0-beta.28</code> changes new profiles to an empty default allowlist, adds versioned consent, and introduces temporary 30-minute handoffs (<em>Share with agent…</em>) without needing rolls.</p>
+      <strong>Windows <code>0.1.0-beta.28</code> (live) vs. Linux <code>0.1.0-beta.26</code></strong>
+      <p><strong>Windows <code>0.1.0-beta.28</code></strong> starts with Agent access off and zero shared rolls—enabling alone shares nothing. Select clips or a saved Batch in the carousel and press <kbd>Ctrl+Shift+A</kbd> (<em>Share with agent…</em>) to freeze an encrypted 30-minute temporary handoff with local credential withholding and a native <strong>Settings → Agent access</strong> dialog. <strong>Linux <code>0.1.0-beta.26</code></strong> packages still use the older preselected-<code>Main</code> config default: remove <code>Main</code> before enabling on Linux.</p>
     </div>
   </div>
 </section>
@@ -73,13 +73,13 @@
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">01 · Concrete Example</p>
-      <h2>Move only the error and notes you want an agent to read</h2>
-      <p>Suppose you copied a stack trace, a config snippet, and a file path while debugging—alongside private passwords or messages in your main history. Move just the debugging clips into a dedicated roll (for example <code>Work</code>), verify that <code>Main</code> is not in the allowlist, and ask Codex, Claude Code, OpenCode, or ChatGPT desktop:</p>
+      <h2>Share an error trace and two screenshots without exposing your clipboard</h2>
+      <p>Copy an error message, two screenshots, and a log file while debugging—alongside unrelated messages or passwords in your history. Select just those debugging clips in Pasteroll, press <kbd>Ctrl+Shift+A</kbd> (<strong>Share with agent…</strong>), review what will be visible, toggle OCR or Pictures only if needed, and confirm. Then ask Codex, Claude Code, OpenCode, or ChatGPT desktop:</p>
       <div class="code-block">
         <span class="code-label">Example prompt in your client</span>
-        <pre><code>Check brain_status, then search my shared Pasteroll clips for the TypeError and summarize the likely fix.</code></pre>
+        <pre><code>Read my Pasteroll handoff with brain_list, compare the screenshots with the error trace, and suggest a fix.</code></pre>
       </div>
-      <p class="note">Pasteroll serves the server locally over stdio and makes zero network requests for MCP. However, once your client reads a shared clip, that client may send the result to its cloud model provider just as if you had pasted it into chat.</p>
+      <p class="note">Copying a password or taking another screenshot later adds nothing to that frozen handoff. Pasteroll serves MCP locally over stdio with zero network requests, though once your client reads a shared item, that client may send the result to its model provider just as if you had pasted it into chat.</p>
     </div>
 
     <div class="table-wrap">
@@ -93,13 +93,13 @@
           </tr>
           <tr>
             <td class="mono-cell">Local MCP</td>
-            <td>Client runs <code>pasteroll mcp</code> locally over stdio and calls read-only tools against only the sources you authorize.</td>
+            <td>Client runs <code>pasteroll mcp</code> locally over stdio and calls read-only tools against only your active handoff (or confirmed legacy rolls).</td>
             <td>Coding harnesses (Codex, Claude Code, OpenCode, ChatGPT desktop STDIO) that inspect selected context on demand.</td>
           </tr>
           <tr>
             <td class="mono-cell">Desktop control</td>
-            <td>Visual screen-control tools interact with normal OS windows rather than stdio MCP tools.</td>
-            <td>Remember that Pasteroll's carousel hooks intentionally ignore injected input in release builds; MCP and desktop control are separate surfaces.</td>
+            <td>Visual screen-control tools interact with normal OS windows rather than stdio MCP tools. On Windows <code>beta.28+</code>, <strong>Tray → Search shared items…</strong> opens a focusable convenience view of shared items only.</td>
+            <td>Pasteroll's carousel hooks still ignore synthetic injected input in release builds; note that a focusable window is a convenience view, not a security boundary against desktop control.</td>
           </tr>
         </tbody>
       </table>
@@ -123,21 +123,21 @@
         <tbody>
           <tr>
             <td class="mono-cell">Windows 10 / 11 (x64)</td>
-            <td><code>0.1.0-beta.27</code></td>
+            <td><code>0.1.0-beta.28</code></td>
             <td>Local stdio (<code>pasteroll.exe mcp</code>)</td>
-            <td>Setup EXE (per-user or all-users) and Portable ZIP (<code>.\data</code>). Upcoming <code>beta.28</code> adds Settings → Agent access and temporary handoffs.</td>
+            <td>Setup EXE, Portable ZIP, and optional <code>.mcpb</code> launcher bundle. Includes temporary handoffs (<kbd>Ctrl+Shift+A</kbd>), secret withholding, <strong>Settings → Agent access</strong>, and <strong>Tray → Search shared items…</strong>.</td>
           </tr>
           <tr>
             <td class="mono-cell">Linux X11 (x86-64)</td>
             <td><code>0.1.0-beta.26</code></td>
             <td>Local stdio (<code>pasteroll mcp</code>)</td>
-            <td>Static musl <code>.tar.gz</code> and Debian <code>.deb</code>. Shared Rust core and CLI.</td>
+            <td>Static musl <code>.tar.gz</code> and Debian <code>.deb</code>. Published binary uses legacy roll allowlists (remove <code>Main</code> before enabling); temporary handoff core is in source pending next Linux build.</td>
           </tr>
           <tr>
             <td class="mono-cell">GNOME 46 Wayland</td>
             <td><code>0.1.0-beta.26</code></td>
             <td>Local stdio (<code>pasteroll mcp</code>)</td>
-            <td>Experimental GNOME 46 package with matched protocol-4 companion.</td>
+            <td>Experimental GNOME 46 package with matched protocol-4 companion (same <code>beta.26</code> MCP status as Linux X11).</td>
           </tr>
           <tr>
             <td class="mono-cell">macOS</td>
@@ -157,12 +157,12 @@
       <div class="section-head-copy">
         <p class="eyebrow">03 · Install &amp; Configure</p>
         <h2>Safe first-run sequence and client snippets</h2>
-        <p>Always remove <code>Main</code> before enabling on published <code>beta.27</code> / <code>beta.26</code> builds. Pasteroll never modifies your private client config files automatically—copy the entry for your client and restart it once.</p>
+        <p>On Windows <code>beta.28</code>, open <strong>Tray → Settings → Agent access…</strong> (or run <code>pasteroll mcp-config</code>) to copy ready-to-paste entries for your client. Pasteroll never edits private client config files automatically. On Linux <code>beta.26</code>, remove <code>Main</code> before enabling.</p>
       </div>
     </div>
     <div class="code-tabs" data-tab-group>
       <div class="code-tablist" role="tablist" aria-label="MCP client setup">
-        <button class="code-tab" role="tab" type="button" id="atab-cli" aria-selected="true" aria-controls="apane-cli">1. Review &amp; Enable</button>
+        <button class="code-tab" role="tab" type="button" id="atab-cli" aria-selected="true" aria-controls="apane-cli">1. Enable &amp; Share</button>
         <button class="code-tab" role="tab" type="button" id="atab-codex" aria-selected="false" aria-controls="apane-codex" tabindex="-1">Codex</button>
         <button class="code-tab" role="tab" type="button" id="atab-claude" aria-selected="false" aria-controls="apane-claude" tabindex="-1">Claude Code</button>
         <button class="code-tab" role="tab" type="button" id="atab-opencode" aria-selected="false" aria-controls="apane-opencode" tabindex="-1">OpenCode</button>
@@ -171,22 +171,24 @@
 
       <div class="code-tabpanel" role="tabpanel" id="apane-cli" aria-labelledby="atab-cli">
         <div class="code-panel-head">
-          <span>Safe first-run for published beta.27 (Windows) / beta.26 (Linux)</span>
-          <button class="copy-inline" type="button" data-copy="pasteroll brain status
-pasteroll brain off
-pasteroll brain remove Main
-pasteroll brain add Work
-pasteroll brain status
+          <span>Windows beta.28 (zero-default temporary handoffs) &amp; Linux beta.26 note</span>
+          <button class="copy-inline" type="button" data-copy="# Windows beta.28+: enabling alone shares 0 clips.
+# Share chosen clips via Ctrl+Shift+A (Share with agent...) in the carousel.
 pasteroll brain on
-pasteroll mcp-config">Copy</button>
+pasteroll brain status
+pasteroll mcp-config
+
+# Linux beta.26 only (still preselects Main): remove Main before enabling:
+# pasteroll brain off &amp;&amp; pasteroll brain remove Main &amp;&amp; pasteroll brain add Work &amp;&amp; pasteroll brain on">Copy</button>
         </div>
-        <pre><code>pasteroll brain status        # inspect existing permissions first
-pasteroll brain off           # keep sharing off while changing sources
-pasteroll brain remove Main   # published beta.27/26 preselects Main — remove it!
-pasteroll brain add Work      # add only a dedicated roll you intend to share
-pasteroll brain status        # verify ONLY your chosen roll is listed
-pasteroll brain on            # enable only after verifying the list
-pasteroll mcp-config          # print exact entries with full installed path</code></pre>
+        <pre><code># Windows beta.28+: empty default allowlist — enabling shares 0 clips.
+# Select clips in the carousel and press Ctrl+Shift+A (Share with agent...).
+pasteroll brain on            # or enable in Tray -&gt; Settings -&gt; Agent access
+pasteroll brain status        # verify 0 rolls shared / active handoff state
+pasteroll mcp-config          # print exact client entries with full path
+
+# Linux beta.26 (preselects Main): remove Main before enabling:
+# pasteroll brain off &amp;&amp; pasteroll brain remove Main &amp;&amp; pasteroll brain add Work &amp;&amp; pasteroll brain on</code></pre>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="apane-codex" aria-labelledby="atab-codex" hidden>
@@ -254,19 +256,21 @@ Args:    mcp             (or `mcp --db "&lt;path&gt;"` for Portable/custom DB)
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">04 · Review Access</p>
-      <h2>Verify exactly what a client can see before connecting</h2>
-      <p>Run <code>pasteroll brain status</code> at any time to see whether MCP access is enabled, which rolls are listed, and what per-call limits apply. Access is re-evaluated from disk on every tool call.</p>
+      <h2>Verify exactly what a client can see at any time</h2>
+      <p>Open <strong>Settings → Agent access</strong> on Windows or run <code>pasteroll brain status</code> to inspect whether Agent access is on, how many items remain in the active handoff, remaining expiry time, and active per-request limits. Access is re-checked from disk on every tool call.</p>
       <ul class="checks">
-        <li><strong>Same profile, shared visibility:</strong> any local MCP client configured against the same Pasteroll profile sees the same authorized items—Pasteroll does not isolate per client.</li>
-        <li><strong>Custom or Portable profiles:</strong> pass <code>--db &lt;path-to-history.db&gt;</code> to both <code>pasteroll brain</code> commands and <code>pasteroll mcp</code> (<code>pasteroll mcp-config --db …</code> prints quoted commands automatically).</li>
-        <li><strong>Manual config inspection:</strong> inspect the <code>[brain]</code> table inside <code>config.toml</code> (next to <code>history.db</code>) using <code>pasteroll config path</code>.</li>
+        <li><strong>Same profile, shared visibility:</strong> any local MCP client configured against the same Pasteroll profile sees the same active handoff—Pasteroll does not isolate per client.</li>
+        <li><strong>Upgraded configs (versioned consent):</strong> upgrading an older unversioned <code>[brain]</code> table pauses legacy roll reads until you explicitly clear (<code>pasteroll brain clear-rolls</code>) or confirm them in <strong>Settings → Agent access</strong>.</li>
+        <li><strong>Custom or Portable profiles:</strong> pass <code>--db &lt;path-to-history.db&gt;</code> to both CLI commands and <code>pasteroll mcp</code> (<code>pasteroll mcp-config --db …</code> prints properly quoted Windows paths automatically).</li>
       </ul>
     </div>
     <div class="code-block">
-      <span class="code-label">Check status and config location</span>
+      <span class="code-label">Check status, export schema, or inspect config path</span>
       <button class="copy" type="button" data-copy="pasteroll brain status
+pasteroll mcp-config
 pasteroll config path">Copy</button>
-      <pre><code>pasteroll brain status   # shows on/off, allowed sources, and caps
+      <pre><code>pasteroll brain status   # shows on/off, active handoff, expiry &amp; caps
+pasteroll mcp-config     # prints exact client snippets for this install
 pasteroll config path    # prints path to config.toml beside history.db</code></pre>
     </div>
   </div>
@@ -276,17 +280,17 @@ pasteroll config path    # prints path to config.toml beside history.db</code></
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">05 · Run a Safe First Query</p>
-      <h2>Confirm isolation with a synthetic clip</h2>
+      <h2>Verify zero-leak isolation in sixty seconds</h2>
       <ol class="steps-list">
-        <li>Copy a harmless synthetic sentence (for example, <code>pasteroll-check-alpha</code>) and move it into your dedicated <code>Work</code> roll.</li>
-        <li>Leave a separate test sentence in <code>Main</code> (for example, <code>private-main-check</code>) and confirm <code>pasteroll brain status</code> lists only <code>Work</code>.</li>
-        <li>Restart your MCP client, then ask it to call <code>brain_status</code> and search for <code>pasteroll-check-alpha</code>.</li>
-        <li>Confirm it returns your <code>Work</code> clip and reports zero matches for <code>private-main-check</code>.</li>
+        <li>Copy two harmless sentences: <code>pasteroll-shared-check</code> and <code>pasteroll-private-check</code>.</li>
+        <li>Before sharing anything, ask your MCP client to call <code>brain_list</code>—confirm it returns <strong>0 items</strong>.</li>
+        <li>Open the carousel (<kbd>Ctrl+Shift+Middle-click</kbd>), select only <code>pasteroll-shared-check</code>, press <kbd>Ctrl+Shift+A</kbd>, review the panel, and confirm <strong>Share</strong>. Look for the teal <code>● Shared: 1 · 30m</code> badge.</li>
+        <li>Ask your client to call <code>brain_list</code> and <code>brain_get</code>—confirm only <code>pasteroll-shared-check</code> is visible and <code>pasteroll-private-check</code> returns zero matches.</li>
       </ol>
     </div>
     <div class="callout">
-      <strong>Coming in <code>0.1.0-beta.28</code> (local candidate, not yet published)</strong>
-      <p>In upcoming <code>beta.28</code>, new profiles start with an empty allowlist (<code>rolls = []</code>) so <code>pasteroll brain on</code> alone grants zero clips. Upgraded configs with legacy unversioned <code>[brain]</code> entries pause access until explicitly cleared or confirmed. Instead of maintaining rolls, you can select clips or a saved Batch in the carousel and choose <strong>Share with agent…</strong> (<kbd>Ctrl+Shift+A</kbd>) to review and freeze an encrypted 30-minute temporary handoff with local secret protection.</p>
+      <strong>Local credential protection (Windows <code>beta.28+</code>)</strong>
+      <p>Before matching, truncation, or formatting, Pasteroll scans shared text, filenames, paths, and OCR locally for likely API tokens, JWTs, private-key blocks, Bearer headers, connection strings with embedded credentials, password assignments, and sensitive credential filenames. Flagged items are withheld by default without modifying your clipboard history. Detection is imperfect and screenshots may show secrets visually even when OCR misses them—always check screenshots before toggling Pictures on.</p>
     </div>
   </div>
 </section>
@@ -297,41 +301,41 @@ pasteroll config path    # prints path to config.toml beside history.db</code></
       <div class="section-head-copy">
         <p class="eyebrow">06 · Tool Reference &amp; Limits</p>
         <h2>Strictly read-only MCP tools</h2>
-        <p>Every returned clip body is wrapped and described as untrusted data. No tool can write clips, edit history, touch the OS clipboard, paste, or execute commands.</p>
+        <p>Every returned clip body, filename, path, and OCR excerpt is wrapped inside <code>&lt;&lt;&lt;UNTRUSTED_CLIP_DATA&gt;&gt;&gt;</code> boundaries. No tool can write clips, edit history, touch the OS clipboard, paste, or execute commands.</p>
       </div>
     </div>
 
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Tool (Published <code>beta.27</code> / <code>beta.26</code>)</th><th>Inputs</th><th>Output &amp; Limits</th></tr></thead>
+        <thead><tr><th>Tool (Windows <code>beta.28</code>)</th><th>Inputs</th><th>Output &amp; Limits</th></tr></thead>
         <tbody>
           <tr>
             <td class="mono-cell">brain_status</td>
             <td>None</td>
-            <td>Reports whether sharing is enabled, authorized roll names, clip counts, and active limits.</td>
+            <td>Reports enabled/paused state, active handoff ID, item count, expiry, and configured limits. Reveals zero private history counts, roll names, or local paths when disabled or paused.</td>
           </tr>
           <tr>
-            <td class="mono-cell">brain_read</td>
-            <td><code>roll</code> (optional), <code>limit</code> (optional)</td>
-            <td>Reads newest clips from authorized rolls, capped by <code>max_clips</code> (default <code>20</code>) and <code>max_clip_chars</code> (default <code>8000</code>).</td>
+            <td class="mono-cell">brain_list</td>
+            <td><code>scope</code> (<code>handoff</code> / <code>rolls</code> / <code>all</code>), <code>kind</code>, <code>since_minutes</code>, <code>source_app</code>, <code>favorites_only</code>, <code>include_previews</code>, <code>limit</code></td>
+            <td>Bounded metadata and optional short previews (never PNG bytes). Defaults to the active temporary handoff in original selection order, returning generation-scoped handles (<code>h1:1</code>).</td>
           </tr>
           <tr>
             <td class="mono-cell">brain_search</td>
-            <td><code>query</code> (required), <code>roll</code> (optional), <code>limit</code> (optional)</td>
-            <td>Case-insensitive search restricted strictly to authorized rolls; respects the same clip and character caps.</td>
+            <td><code>query</code> (required), plus the same optional filters (<code>scope</code>, <code>roll</code>, <code>kind</code>, <code>since_minutes</code>, <code>source_app</code>, <code>favorites_only</code>, <code>limit</code>)</td>
+            <td>Multi-word AND search across authorized text, file names, and permitted OCR text; skips withheld credentials before matching and returns short excerpts + IDs.</td>
           </tr>
           <tr>
             <td class="mono-cell">brain_get</td>
-            <td><code>id</code> (integer clip ID)</td>
-            <td>Fetches one authorized clip by ID; refuses IDs outside authorized rolls.</td>
+            <td><code>id</code> (single handle like <code>"h1:1"</code> or legacy integer) or <code>ids</code> (array of up to 10 IDs)</td>
+            <td>Fetches full authorized items within per-clip (<code>max_clip_chars</code>) and total response (<code>max_response_chars</code>, default <code>60000</code>) budgets; reports oversized images with OCR fallback when allowed.</td>
+          </tr>
+          <tr>
+            <td class="mono-cell">brain_read</td>
+            <td><code>scope</code>, <code>roll</code>, <code>kind</code>, <code>since_minutes</code>, <code>source_app</code>, <code>favorites_only</code>, <code>limit</code></td>
+            <td>Compatibility reader returning authorized items bounded by <code>max_clips</code> (default <code>20</code>), <code>max_clip_chars</code> (default <code>20000</code>), and <code>max_response_chars</code>.</td>
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="callout">
-      <strong>Tool additions planned for upcoming <code>0.1.0-beta.28</code></strong>
-      <p>Adds <code>brain_list</code> (bounded metadata and optional previews, never PNG bytes, defaulting to the current temporary handoff), optional <code>scope</code>, <code>since_minutes</code>, <code>kind</code>, <code>source_app</code>, and <code>favorites_only</code> filters across list/read/search, multi-ID <code>ids</code> array support in <code>brain_get</code>, a total response budget (<code>max_response_chars</code>, default <code>24000</code>), local credential withholding, and generation-scoped handles (<code>h1:1</code>) that invalidate automatically on replacement or 30-minute expiry.</p>
     </div>
   </div>
 </section>
@@ -340,23 +344,30 @@ pasteroll config path    # prints path to config.toml beside history.db</code></
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">07 · OCR &amp; Image Controls</p>
-      <h2>Pictures stay off by default; OCR never runs behind your back</h2>
+      <h2>Text &amp; file names by default; paths, OCR, and pictures are separate opt-ins</h2>
       <ul class="checks">
-        <li><strong>Published <code>beta.27</code> / <code>beta.26</code>:</strong> <code>include_images</code> defaults to <code>false</code> (set <code>include_images = true</code> under <code>[brain]</code> and tune <code>max_image_kb</code> only if you want screenshots returned). Local OCR text is not exposed to MCP in published <code>beta.27</code> / <code>beta.26</code>.</li>
-        <li><strong>Upcoming <code>beta.28</code> temporary handoffs:</strong> defaults strictly to text and file names only—full file paths, existing local OCR text, full pictures, and source-app metadata each require separate opt-in toggles in the review panel. Agent sharing never triggers background OCR scanning.</li>
-        <li><strong>File paths never share file contents:</strong> Pasteroll only shares the path string when permitted; note that a coding agent with its own local filesystem tools may independently open a path you give it.</li>
-        <li><strong>Screenshot-secret caveat:</strong> local secret detection is imperfect and screenshots can show tokens or passwords even when OCR misses them—always inspect images before enabling picture sharing.</li>
+        <li><strong>Frozen at confirmation:</strong> temporary handoffs default strictly to text and file names only. Full file paths, existing local OCR text, full pictures, and source-app metadata each require an explicit toggle in the review panel. Later file changes or background OCR never silently alter a shared handoff.</li>
+        <li><strong>Never triggers historical OCR scans:</strong> agent sharing only reads already-stored local OCR text when permitted—turning off Image OCR in Settings stops new scans completely.</li>
+        <li><strong>Oversized images report cleanly:</strong> images exceeding <code>max_image_kb</code> (default <code>1024</code> KB) are not sent silently truncated; Pasteroll reports the size limit and returns permitted OCR text when available.</li>
+        <li><strong>File paths never share file contents:</strong> Pasteroll only returns path strings when full paths are opted in; remember that coding agents with disk access may independently open a path you give them.</li>
       </ul>
     </div>
     <div class="code-block">
-      <span class="code-label">Published [brain] limits in config.toml</span>
+      <span class="code-label">Default [brain] limits in config.toml (Windows beta.28)</span>
       <pre><code>[brain]
 enabled = false
-rolls = []            # remove Main on beta.27/26 before enabling
+consent_version = 2
+rolls = []
 max_clips = 20
-max_clip_chars = 8000
+max_clip_chars = 20000
+max_response_chars = 60000
+include_ocr = false
 include_images = false
-max_image_kb = 1024</code></pre>
+include_paths = false
+include_source_app = false
+redact_secrets = true
+max_image_kb = 1024
+handoff_minutes = 30</code></pre>
     </div>
   </div>
 </section>
@@ -365,21 +376,22 @@ max_image_kb = 1024</code></pre>
   <div class="shell split-2">
     <div class="feature-copy">
       <p class="eyebrow">08 · Clear &amp; Revoke</p>
-      <h2>Stop future reads immediately</h2>
-      <p>Revoking access or turning Agent access off takes effect on the next tool call and leaves your ordinary clipboard history intact:</p>
+      <h2>Stop future reads immediately without touching history</h2>
+      <p>Revocation takes effect on the very next tool call and leaves your ordinary clipboard history intact:</p>
       <ul class="checks">
-        <li><strong>Disable completely:</strong> <code>pasteroll brain off</code> stops all future MCP reads immediately.</li>
-        <li><strong>Remove one source:</strong> <code>pasteroll brain remove Work</code> removes that roll from the allowlist on disk immediately.</li>
+        <li><strong>Clear active handoff:</strong> click <strong>Clear shared items</strong> in the carousel menu, <strong>Settings → Agent access</strong>, or <strong>Shared items</strong>, or run <code>pasteroll brain clear-handoff</code>.</li>
+        <li><strong>Automatic invalidation:</strong> starting a new handoff invalidates old generation handles (<code>h1:1</code> → <code>h2:1</code>); handoffs expire automatically after 30 minutes (configurable), or immediately if you disable Agent access, delete a shared clip, or clear history.</li>
         <li><strong>Honest revocation limit:</strong> clearing or disabling stops <em>future</em> reads—it cannot recall text or screenshots that a client already retrieved and sent to a model provider.</li>
       </ul>
     </div>
     <div class="code-block">
       <span class="code-label">Immediate revocation commands</span>
-      <button class="copy" type="button" data-copy="pasteroll brain off
+      <button class="copy" type="button" data-copy="pasteroll brain clear-handoff
+pasteroll brain off
 pasteroll brain status">Copy</button>
-      <pre><code>pasteroll brain off           # disables MCP immediately
-pasteroll brain remove Work   # or revoke a single roll
-pasteroll brain status        # confirm access is off</code></pre>
+      <pre><code>pasteroll brain clear-handoff  # clears temporary handoff; history intact
+pasteroll brain off            # disables MCP access immediately
+pasteroll brain status         # confirm 0 items shared</code></pre>
     </div>
   </div>
 </section>
@@ -395,19 +407,19 @@ pasteroll brain status        # confirm access is off</code></pre>
     <div class="trouble-grid">
       <article>
         <h3>Client does not see Pasteroll tools after editing config</h3>
-        <p>MCP clients load stdio servers at startup. Quit and restart Codex, Claude Code, OpenCode, or ChatGPT desktop after adding the entry, and use the full executable path printed by <code>pasteroll mcp-config</code>.</p>
+        <p>MCP clients load stdio servers at startup. Quit and restart Codex, Claude Code, OpenCode, or ChatGPT desktop after adding the entry, and use the full executable path printed by <code>pasteroll mcp-config</code> (or copied from <strong>Settings → Agent access</strong>).</p>
       </article>
       <article>
         <h3>Portable ZIP or custom database path</h3>
-        <p>Portable copies store data in <code>.\data\history.db</code>. Pass <code>--db "&lt;full-path-to-history.db&gt;"</code> in your MCP args (quote paths containing spaces on Windows) so the server reads the intended profile.</p>
+        <p>Portable copies store data in <code>.\data\history.db</code>. Pass <code>--db "&lt;full-path-to-history.db&gt;"</code> in your MCP args (quote paths containing spaces on Windows) so the server reads the intended profile and never falls back silently.</p>
       </article>
       <article>
-        <h3>Tool calls report access is disabled</h3>
-        <p>Run <code>pasteroll brain status</code> using the exact same <code>--db</code> path configured in your client. If you upgraded from an older config in <code>beta.28+</code>, confirm or clear legacy rolls first.</p>
+        <h3>Tool calls report access is paused or disabled</h3>
+        <p>Run <code>pasteroll brain status</code> using the exact same <code>--db</code> path configured in your client. If you upgraded from an older pre-<code>beta.28</code> config, open <strong>Settings → Agent access</strong> (or run <code>pasteroll brain clear-rolls</code> / <code>pasteroll brain confirm</code>) and restart running MCP clients.</p>
       </article>
       <article>
         <h3>Using a visual desktop-control tool instead of MCP</h3>
-        <p>Desktop-control tools do not automatically invoke stdio MCP servers, and Pasteroll's release carousel hooks ignore synthetic injected input by design. Wait for verified desktop-control guidance or copy manually via Multi-paste.</p>
+        <p>Desktop-control tools do not automatically invoke stdio MCP servers, and Pasteroll's release carousel hooks ignore synthetic injected input by design. On Windows <code>beta.28+</code>, open <strong>Tray → Search shared items…</strong> (or assign its optional hotkey in <strong>Settings → Agent access</strong>) for a normal focusable view of shared items.</p>
       </article>
     </div>
   </div>
@@ -417,12 +429,12 @@ pasteroll brain status        # confirm access is off</code></pre>
   <div class="shell cta-panel">
     <div>
       <h2>Verify hashes, inspect source, and install locally</h2>
-      <p>Pasteroll is dual-licensed under MIT or Apache-2.0 with zero telemetry. Inspect the MCP implementation directly in GitHub before enabling it.</p>
+      <p>Pasteroll is dual-licensed under MIT or Apache-2.0 with zero telemetry. Download Windows <code>0.1.0-beta.28</code> (including the optional <code>.mcpb</code> launcher bundle on GitHub) or inspect the MCP source directly.</p>
     </div>
     <div class="cta-actions">
       <a class="button primary" href="/download/">Download &amp; SHA-256</a>
       <a class="button" href="/privacy/#agents">Privacy &amp; threat model</a>
-      <a class="button quiet" href="https://github.com/qpd-v/pasteroll" rel="noopener">Source on GitHub ↗</a>
+      <a class="button quiet" href="https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.28" rel="noopener">v0.1.0-beta.28 &amp; .mcpb ↗</a>
     </div>
   </div>
 </section>
@@ -461,7 +473,7 @@ pasteroll brain status        # confirm access is off</code></pre>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.28</code> · Published 2026-12-20 · Dual-licensed under MIT or Apache-2.0</p>
       <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>

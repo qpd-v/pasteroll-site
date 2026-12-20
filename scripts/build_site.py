@@ -318,13 +318,14 @@ def tokens(release, entries, by_name):
 
 def build_agent_setup_tabs(prefix):
     safe_cli = "\n".join([
-        "pasteroll brain status",
-        "pasteroll brain off",
-        "pasteroll brain remove Main",
-        "pasteroll brain add Work",
-        "pasteroll brain status",
+        "# Windows beta.28+: enabling alone shares 0 clips.",
+        "# Share chosen clips via Ctrl+Shift+A (Share with agent...) in the carousel.",
         "pasteroll brain on",
+        "pasteroll brain status",
         "pasteroll mcp-config",
+        "",
+        "# Linux beta.26 only (still preselects Main): remove Main before enabling:",
+        "# pasteroll brain off && pasteroll brain remove Main && pasteroll brain add Work && pasteroll brain on",
     ])
     claude_cmd = "claude mcp add pasteroll -- pasteroll mcp"
     codex_toml = '[mcp_servers.pasteroll]\ncommand = "pasteroll"\nargs = ["mcp"]'
@@ -337,7 +338,7 @@ def build_agent_setup_tabs(prefix):
     ])
     return f'''<div class="code-tabs" data-tab-group>
       <div class="code-tablist" role="tablist" aria-label="MCP client setup">
-        <button class="code-tab" role="tab" type="button" id="{prefix}tab-cli" aria-selected="true" aria-controls="{prefix}pane-cli">1. Review &amp; Enable</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-cli" aria-selected="true" aria-controls="{prefix}pane-cli">1. Enable &amp; Share</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-codex" aria-selected="false" aria-controls="{prefix}pane-codex" tabindex="-1">Codex</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-claude" aria-selected="false" aria-controls="{prefix}pane-claude" tabindex="-1">Claude Code</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-opencode" aria-selected="false" aria-controls="{prefix}pane-opencode" tabindex="-1">OpenCode</button>
@@ -346,16 +347,17 @@ def build_agent_setup_tabs(prefix):
 
       <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-cli" aria-labelledby="{prefix}tab-cli">
         <div class="code-panel-head">
-          <span>Safe first-run for published beta.27 (Windows) / beta.26 (Linux)</span>
+          <span>Windows beta.28 (zero-default temporary handoffs) &amp; Linux beta.26 note</span>
           <button class="copy-inline" type="button" data-copy="{html.escape(safe_cli, quote=True)}">Copy</button>
         </div>
-        <pre><code>pasteroll brain status        # inspect existing permissions first
-pasteroll brain off           # keep sharing off while changing sources
-pasteroll brain remove Main   # published beta.27/26 preselects Main — remove it!
-pasteroll brain add Work      # add only a dedicated roll you intend to share
-pasteroll brain status        # verify ONLY your chosen roll is listed
-pasteroll brain on            # enable only after verifying the list
-pasteroll mcp-config          # print exact entries with full installed path</code></pre>
+        <pre><code># Windows beta.28+: empty default allowlist — enabling shares 0 clips.
+# Select clips in the carousel and press Ctrl+Shift+A (Share with agent...).
+pasteroll brain on            # or enable in Tray -&gt; Settings -&gt; Agent access
+pasteroll brain status        # verify 0 rolls shared / active handoff state
+pasteroll mcp-config          # print exact client entries with full path
+
+# Linux beta.26 (preselects Main): remove Main before enabling:
+# pasteroll brain off &amp;&amp; pasteroll brain remove Main &amp;&amp; pasteroll brain add Work &amp;&amp; pasteroll brain on</code></pre>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-codex" aria-labelledby="{prefix}tab-codex" hidden>
