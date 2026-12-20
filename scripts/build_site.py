@@ -155,7 +155,8 @@ def layout(meta, body, release):
 
 def tokens(release):
     data = {"version": release["version"], "release_url": release["release_url"],
-            "checksums_url": release["checksums_url"]}
+            "checksums_url": release["checksums_url"],
+            "linux_archive_dir": release["assets"]["linux_archive"].removesuffix(".tar.gz")}
     for key, name in release["assets"].items():
         data[key] = release["download_base"] + name
         data[key + "_name"] = name

@@ -1,5 +1,17 @@
 [
   {
+    "version": "0.1.0-beta.27",
+    "date": "2026-12-19",
+    "platforms": "Windows",
+    "url": "https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.27",
+    "summary": [
+      "Captures tall full-page and 4K/HiDPI clipboard screenshots up to 68 megapixels, and raises fresh-install history defaults to 64 MB per clip and 1 GB total.",
+      "Validates and thumbnails copied PNG and DIB screenshots in a single decode pass, zeroizes intermediate pixel buffers, and stores opaque DIB screenshots as 24-bit RGB PNGs.",
+      "Bounds background Windows OCR working bitmaps on large multi-column screenshots to 16 megapixels and hardens the OCR worker's COM MTA lifetime.",
+      "Windows-only release; Linux X11 and experimental GNOME 46 packages remain on 0.1.0-beta.26."
+    ]
+  },
+  {
     "version": "0.1.0-beta.26",
     "date": "2026-12-10",
     "platforms": "Windows and Linux",
