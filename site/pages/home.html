@@ -233,82 +233,18 @@
   <div class="shell split-2">
     <div>
       <p class="eyebrow">Optional Local MCP Server</p>
-      <h2>Let Claude Code, Codex, or OpenCode read only the rolls you choose</h2>
+      <h2>Let Codex, Claude Code, OpenCode, or ChatGPT desktop read only what you choose</h2>
       <p class="lede"><code>pasteroll mcp</code> is built into the same executable—no companion daemon, no open TCP port, and off by default.</p>
       <ul class="checks">
-        <li><strong>Strictly read-only:</strong> exposes only <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code>. No tool can write, copy, paste, or delete.</li>
-        <li><strong>Opt-in per roll:</strong> share a dedicated <code>Work</code> or <code>Context</code> roll while keeping <code>Main</code> private. Changes apply immediately without restarting your agent.</li>
-        <li><strong>Pictures off by default:</strong> text length and clip counts are capped; images require explicit <code>include_images = true</code>.</li>
-        <li><strong>Clear trust boundary:</strong> Pasteroll sends nothing over the network, though any clip an agent reads may be sent to that agent's model provider.</li>
+        <li><strong>Strictly read-only:</strong> exposes read-only tools over local stdio. No tool can write, copy, paste, or delete clipboard history.</li>
+        <li><strong>Review sources first (beta.27/26 caveat):</strong> published <code>0.1.0-beta.27</code> (Windows) and <code>0.1.0-beta.26</code> (Linux) preselect <code>Main</code> in default config—remove <code>Main</code> and verify with <code>pasteroll brain status</code> before enabling.</li>
+        <li><strong>Pictures off by default:</strong> text length and clip counts are capped; images require explicit opt-in.</li>
+        <li><strong>Clear trust boundary:</strong> Pasteroll sends nothing over the network for MCP, though any connected client may send shared results to its model provider.</li>
       </ul>
-      <p class="note"><a class="text-link" href="/privacy/#agents">Read the MCP privacy model →</a></p>
+      <p class="note"><a class="text-link" href="/agents/">Full agent setup, tool reference &amp; safety guide →</a> · <a class="text-link" href="/privacy/#agents">MCP privacy model →</a></p>
     </div>
 
-    <div class="code-tabs" data-tab-group>
-      <div class="code-tablist" role="tablist" aria-label="MCP harness configuration">
-        <button class="code-tab" role="tab" type="button" id="mtab-cli" aria-selected="true" aria-controls="mpane-cli">1. Enable &amp; Share</button>
-        <button class="code-tab" role="tab" type="button" id="mtab-claude" aria-selected="false" aria-controls="mpane-claude" tabindex="-1">Claude Code</button>
-        <button class="code-tab" role="tab" type="button" id="mtab-codex" aria-selected="false" aria-controls="mpane-codex" tabindex="-1">Codex TOML</button>
-        <button class="code-tab" role="tab" type="button" id="mtab-opencode" aria-selected="false" aria-controls="mpane-opencode" tabindex="-1">OpenCode JSON</button>
-      </div>
-
-      <div class="code-tabpanel" role="tabpanel" id="mpane-cli" aria-labelledby="mtab-cli">
-        <div class="code-panel-head">
-          <span>Shell — opt in and share one roll</span>
-          <button class="copy-inline" type="button" data-copy="pasteroll brain on
-pasteroll brain add Work
-pasteroll brain status
-pasteroll mcp-config">Copy</button>
-        </div>
-        <pre><code>pasteroll brain on          # master switch (off by default)
-pasteroll brain add Work    # share only the "Work" roll
-pasteroll brain status      # inspect shared rolls &amp; clip counts
-pasteroll mcp-config        # print exact harness entries with full exe path</code></pre>
-      </div>
-
-      <div class="code-tabpanel" role="tabpanel" id="mpane-claude" aria-labelledby="mtab-claude" hidden>
-        <div class="code-panel-head">
-          <span>Claude Code CLI registration (stdio)</span>
-          <button class="copy-inline" type="button" data-copy="claude mcp add pasteroll -- pasteroll mcp">Copy</button>
-        </div>
-        <pre><code># Run `pasteroll mcp-config` to substitute the full installed executable path:
-claude mcp add pasteroll -- pasteroll mcp</code></pre>
-      </div>
-
-      <div class="code-tabpanel" role="tabpanel" id="mpane-codex" aria-labelledby="mtab-codex" hidden>
-        <div class="code-panel-head">
-          <span>~/.codex/config.toml</span>
-          <button class="copy-inline" type="button" data-copy="[mcp_servers.pasteroll]
-command = &quot;pasteroll&quot;
-args = [&quot;mcp&quot;]">Copy</button>
-        </div>
-        <pre><code>[mcp_servers.pasteroll]
-command = "pasteroll"   # or full path printed by `pasteroll mcp-config`
-args = ["mcp"]</code></pre>
-      </div>
-
-      <div class="code-tabpanel" role="tabpanel" id="mpane-opencode" aria-labelledby="mtab-opencode" hidden>
-        <div class="code-panel-head">
-          <span>opencode.json</span>
-          <button class="copy-inline" type="button" data-copy="{
-  &quot;mcp&quot;: {
-    &quot;pasteroll&quot;: {
-      &quot;type&quot;: &quot;local&quot;,
-      &quot;command&quot;: [&quot;pasteroll&quot;, &quot;mcp&quot;]
-    }
-  }
-}">Copy</button>
-        </div>
-        <pre><code>{
-  "mcp": {
-    "pasteroll": {
-      "type": "local",
-      "command": ["pasteroll", "mcp"]
-    }
-  }
-}</code></pre>
-      </div>
-    </div>
+    {{RAW_AGENT_SETUP_TABS_HOME}}
   </div>
 </section>
 

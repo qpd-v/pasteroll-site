@@ -1,0 +1,10 @@
+# Pasteroll
+> Local clipboard history for Windows and Linux with an optional read-only MCP server.
+- [Agent setup and permissions](https://pasteroll.com/agents/)
+- [Downloads and verification](https://pasteroll.com/download/)
+- [Clipboard and screenshot workflows](https://pasteroll.com/features/)
+- [Guide](https://pasteroll.com/guide/)
+- [Privacy](https://pasteroll.com/privacy/)
+- [Release notes](https://pasteroll.com/changelog/)
+- [Source](https://github.com/qpd-v/pasteroll)
+The local server runs with pasteroll mcp over stdio. A connected client may send shared content to its model provider.

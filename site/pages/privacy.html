@@ -95,7 +95,7 @@
 
       <section id="agents">
         <h2>MCP coding agents: local stdio, external model providers</h2>
-        <p><code>pasteroll mcp</code> communicates solely over standard input/output with the coding harness that spawned it. It is off by default, requires opt-in per roll, defaults <code>include_images = false</code>, labels clipboard text as untrusted data, and exposes zero write/delete/clipboard-mutation tools. Remember that once Claude Code, Codex, or OpenCode reads a shared clip, that harness may transmit the text to its cloud LLM provider just as if you had pasted it into chat.</p>
+        <p><code>pasteroll mcp</code> communicates solely over standard input/output with the coding harness that spawned it. It is off by default, defaults <code>include_images = false</code>, labels clipboard text as untrusted data, and exposes zero write/delete/clipboard-mutation tools. On published <code>beta.27</code> (Windows) and <code>beta.26</code> (Linux) builds, the default <code>[brain]</code> allowlist preselects <code>Main</code>—always remove <code>Main</code> and verify <code>pasteroll brain status</code> before enabling (see the <a href="/agents/">Agents &amp; MCP guide</a>). Remember that once Codex, Claude Code, OpenCode, or ChatGPT desktop reads a shared clip, that client may transmit the result to its cloud model provider just as if you had pasted it into chat.</p>
         <p>For full cryptographic details, memory zeroization notes, and vulnerability disclosure instructions, read <a href="https://github.com/qpd-v/pasteroll/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md ↗</a> and <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>.</p>
       </section>
     </div>

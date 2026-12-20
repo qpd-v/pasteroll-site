@@ -23,6 +23,13 @@ PAGES = {
         "path": "/features/",
         "nav": "features",
     },
+    "agents": {
+        "output": "agents/index.html",
+        "title": "Agent Setup & MCP — Pasteroll",
+        "description": "Connect Claude Code, Codex, OpenCode, or ChatGPT desktop to Pasteroll's local read-only MCP server over stdio. Safe first-run checklist, tool reference, privacy boundary, and troubleshooting.",
+        "path": "/agents/",
+        "nav": "agents",
+    },
     "download": {
         "output": "download/index.html",
         "title": "Download & Checksums — Pasteroll",
@@ -55,6 +62,7 @@ PAGES = {
 
 NAV = [
     ("features", "/features/", "Features"),
+    ("agents", "/agents/", "Agents"),
     ("guide", "/guide/", "Guide"),
     ("privacy", "/privacy/", "Privacy"),
     ("changelog", "/changelog/", "Changelog"),
@@ -183,7 +191,7 @@ def footer(release):
         <a href="/features/">Features &amp; workflows</a>
         <a href="/download/">Downloads &amp; SHA-256</a>
         <a href="/guide/">Install &amp; shortcut guide</a>
-        <a href="/guide/#agents">MCP agent brain</a>
+        <a href="/agents/">Agents &amp; MCP setup</a>
       </div>
       <div>
         <h2>Project</h2>
@@ -218,9 +226,28 @@ def footer(release):
 </div>'''
 
 
+def software_application_ld(release):
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Pasteroll",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Windows 10, Windows 11, Linux",
+        "softwareVersion": release["version"],
+        "url": "https://pasteroll.com/",
+        "downloadUrl": "https://pasteroll.com/download/",
+        "softwareHelp": "https://pasteroll.com/agents/",
+        "license": "https://opensource.org/license/mit",
+        "isAccessibleForFree": True,
+        "description": "Local encrypted clipboard history at the pointer for Windows and Linux, with an optional read-only local MCP server over stdio.",
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + '\n</script>\n'
+
+
 def layout(meta, body, release):
     canonical = "https://pasteroll.com" + meta["path"]
     robots = '<meta name="robots" content="noindex">\n' if meta.get("robots") else ""
+    ld_json = software_application_ld(release) if meta["path"] == "/" else ""
     return f'''<!doctype html>
 <html lang="en" class="no-js" data-theme="dark">
 <head>
@@ -241,7 +268,7 @@ def layout(meta, body, release):
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/styles.css">
-</head>
+{ld_json}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {header(meta["nav"], release)}
@@ -289,11 +316,103 @@ def tokens(release, entries, by_name):
     return data
 
 
+def build_agent_setup_tabs(prefix):
+    safe_cli = "\n".join([
+        "pasteroll brain status",
+        "pasteroll brain off",
+        "pasteroll brain remove Main",
+        "pasteroll brain add Work",
+        "pasteroll brain status",
+        "pasteroll brain on",
+        "pasteroll mcp-config",
+    ])
+    claude_cmd = "claude mcp add pasteroll -- pasteroll mcp"
+    codex_toml = '[mcp_servers.pasteroll]\ncommand = "pasteroll"\nargs = ["mcp"]'
+    opencode_json = '{\n  "mcp": {\n    "pasteroll": {\n      "type": "local",\n      "command": ["pasteroll", "mcp"]\n    }\n  }\n}'
+    chatgpt_steps = "\n".join([
+        "# ChatGPT desktop -> Settings -> MCP servers -> Add server -> Type: STDIO",
+        "Name:    pasteroll",
+        "Command: pasteroll.exe   (paste full path from `pasteroll mcp-config`)",
+        "Args:    mcp             (add `--db <path>` for Portable or custom profiles)",
+    ])
+    return f'''<div class="code-tabs" data-tab-group>
+      <div class="code-tablist" role="tablist" aria-label="MCP client setup">
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-cli" aria-selected="true" aria-controls="{prefix}pane-cli">1. Review &amp; Enable</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-codex" aria-selected="false" aria-controls="{prefix}pane-codex" tabindex="-1">Codex</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-claude" aria-selected="false" aria-controls="{prefix}pane-claude" tabindex="-1">Claude Code</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-opencode" aria-selected="false" aria-controls="{prefix}pane-opencode" tabindex="-1">OpenCode</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-chatgpt" aria-selected="false" aria-controls="{prefix}pane-chatgpt" tabindex="-1">ChatGPT desktop</button>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-cli" aria-labelledby="{prefix}tab-cli">
+        <div class="code-panel-head">
+          <span>Safe first-run for published beta.27 (Windows) / beta.26 (Linux)</span>
+          <button class="copy-inline" type="button" data-copy="{html.escape(safe_cli, quote=True)}">Copy</button>
+        </div>
+        <pre><code>pasteroll brain status        # inspect existing permissions first
+pasteroll brain off           # keep sharing off while changing sources
+pasteroll brain remove Main   # published beta.27/26 preselects Main — remove it!
+pasteroll brain add Work      # add only a dedicated roll you intend to share
+pasteroll brain status        # verify ONLY your chosen roll is listed
+pasteroll brain on            # enable only after verifying the list
+pasteroll mcp-config          # print exact entries with full installed path</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-codex" aria-labelledby="{prefix}tab-codex" hidden>
+        <div class="code-panel-head">
+          <span>~/.codex/config.toml (stdio)</span>
+          <button class="copy-inline" type="button" data-copy="{html.escape(codex_toml, quote=True)}">Copy</button>
+        </div>
+        <pre><code>[mcp_servers.pasteroll]
+command = "pasteroll"   # replace with full path from `pasteroll mcp-config`
+args = ["mcp"]          # append ["--db", "&lt;path&gt;"] for Portable/custom DB</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-claude" aria-labelledby="{prefix}tab-claude" hidden>
+        <div class="code-panel-head">
+          <span>Claude Code CLI registration (stdio)</span>
+          <button class="copy-inline" type="button" data-copy="{html.escape(claude_cmd, quote=True)}">Copy</button>
+        </div>
+        <pre><code># Run `pasteroll mcp-config` for the exact quoted installed path:
+claude mcp add pasteroll -- pasteroll mcp</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-opencode" aria-labelledby="{prefix}tab-opencode" hidden>
+        <div class="code-panel-head">
+          <span>opencode.json (local stdio)</span>
+          <button class="copy-inline" type="button" data-copy="{html.escape(opencode_json, quote=True)}">Copy</button>
+        </div>
+        <pre><code>{{
+  "mcp": {{
+    "pasteroll": {{
+      "type": "local",
+      "command": ["pasteroll", "mcp"]
+    }}
+  }}
+}}</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-chatgpt" aria-labelledby="{prefix}tab-chatgpt" hidden>
+        <div class="code-panel-head">
+          <span>ChatGPT desktop (Settings → MCP servers → STDIO)</span>
+          <button class="copy-inline" type="button" data-copy="{html.escape(chatgpt_steps, quote=True)}">Copy</button>
+        </div>
+        <pre><code># ChatGPT desktop -&gt; Settings -&gt; MCP servers -&gt; Add server -&gt; Type: STDIO
+Name:    pasteroll
+Command: pasteroll.exe   (use full path from `pasteroll mcp-config`)
+Args:    mcp             (or `mcp --db "&lt;path&gt;"` for Portable/custom DB)
+# Also shares ~/.codex/config.toml on supported builds.</code></pre>
+      </div>
+    </div>'''
+
+
 def render_fragment(name, release, entries, by_name):
     text = (SRC / "pages" / f"{name}.html").read_text(encoding="utf-8")
     for key, value in tokens(release, entries, by_name).items():
         text = text.replace("{{" + key + "}}", html.escape(value, quote=True))
     text = text.replace("{{RAW_CHECKSUMS_ROWS}}", build_checksums_rows(entries))
+    text = text.replace("{{RAW_AGENT_SETUP_TABS_HOME}}", build_agent_setup_tabs("m"))
+    text = text.replace("{{RAW_AGENT_SETUP_TABS_AGENTS}}", build_agent_setup_tabs("a"))
     return text
 
 
@@ -353,6 +472,20 @@ def changelog_body(releases):
 </section>'''
 
 
+def llms_txt():
+    return """# Pasteroll
+> Local clipboard history for Windows and Linux with an optional read-only MCP server.
+- [Agent setup and permissions](https://pasteroll.com/agents/)
+- [Downloads and verification](https://pasteroll.com/download/)
+- [Clipboard and screenshot workflows](https://pasteroll.com/features/)
+- [Guide](https://pasteroll.com/guide/)
+- [Privacy](https://pasteroll.com/privacy/)
+- [Release notes](https://pasteroll.com/changelog/)
+- [Source](https://github.com/qpd-v/pasteroll)
+The local server runs with pasteroll mcp over stdio. A connected client may send shared content to its model provider.
+"""
+
+
 def sitemap():
     urls = "".join(f"  <url><loc>https://pasteroll.com{meta['path']}</loc></url>\n" for meta in PAGES.values())
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -388,11 +521,13 @@ def main():
   <div class="actions">
     <a class="button primary" href="/">Home page</a>
     <a class="button" href="/download/">Downloads</a>
+    <a class="button" href="/agents/">Agents &amp; MCP</a>
     <a class="button quiet" href="/guide/">User guide</a>
   </div>
 </section>''', release), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
-    print(f"built {len(PAGES) + 1} pages for {release['version']} ({len(entries)} checksum entries)")
+    (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8", newline="\n")
+    print(f"built {len(PAGES) + 1} pages + llms.txt + sitemap.xml for {release['version']} ({len(entries)} checksum entries)")
 
 
 if __name__ == "__main__":

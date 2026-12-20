@@ -34,7 +34,7 @@
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Main navigation">
-      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/guide/" aria-current="page">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
+      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/agents/">Agents</a><a class="nav-link" href="/guide/" aria-current="page">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
       <div class="nav-actions">
         <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         <a class="nav-download" href="/download/">Download</a>
@@ -189,17 +189,26 @@ pasteroll run</code></pre>
     </section>
 
     <section id="agents">
-      <h2>9. MCP agent brain</h2>
+      <h2>9. MCP agent setup</h2>
+      <p>On currently published builds (Windows <code>0.1.0-beta.27</code> / Linux <code>0.1.0-beta.26</code>), MCP is off by default but the default allowlist includes <code>Main</code>. Always inspect permissions, disable sharing, remove <code>Main</code>, select only your intended roll, and verify with <code>pasteroll brain status</code> before enabling:</p>
       <div class="code-block">
-        <span class="code-label">Enable MCP and print client configs</span>
-        <button class="copy" type="button" data-copy="pasteroll brain on
+        <span class="code-label">Safe first-run sequence (published beta.27 / beta.26)</span>
+        <button class="copy" type="button" data-copy="pasteroll brain status
+pasteroll brain off
+pasteroll brain remove Main
 pasteroll brain add Work
+pasteroll brain status
+pasteroll brain on
 pasteroll mcp-config">Copy</button>
-        <pre><code>pasteroll brain on
+        <pre><code>pasteroll brain status
+pasteroll brain off
+pasteroll brain remove Main
 pasteroll brain add Work
+pasteroll brain status
+pasteroll brain on
 pasteroll mcp-config</code></pre>
       </div>
-      <p>Tune per-call limits (<code>max_clips</code>, <code>max_clip_chars</code>, <code>include_images</code>, <code>max_image_kb</code>) under <code>[brain]</code> in <code>config.toml</code>.</p>
+      <p>See the dedicated <a href="/agents/">Agents &amp; MCP setup guide</a> for Codex, Claude Code, OpenCode, and ChatGPT desktop STDIO configuration, tool limits, revocation, and upcoming <code>0.1.0-beta.28</code> temporary handoffs.</p>
     </section>
 
     <section id="cli">
@@ -270,7 +279,7 @@ pasteroll key-import --in recovery.key     # restore key on another machine/acco
         <a href="/features/">Features &amp; workflows</a>
         <a href="/download/">Downloads &amp; SHA-256</a>
         <a href="/guide/">Install &amp; shortcut guide</a>
-        <a href="/guide/#agents">MCP agent brain</a>
+        <a href="/agents/">Agents &amp; MCP setup</a>
       </div>
       <div>
         <h2>Project</h2>

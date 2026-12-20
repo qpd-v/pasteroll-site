@@ -152,11 +152,11 @@
       <h2>Read-only stdio MCP server for curated context rolls</h2>
       <p>Instead of pasting the same architecture notes, error traces, or file lists across Claude Code, Codex, and OpenCode sessions, move them into a shared roll (such as <code>Work</code>) and let each harness query it locally over stdio.</p>
       <ul class="checks">
-        <li><strong>Four read-only tools:</strong> <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code>.</li>
+        <li><strong>Four read-only tools:</strong> <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code> (published <code>beta.27</code>/<code>beta.26</code>; upcoming <code>beta.28</code> adds <code>brain_list</code> and temporary 30-minute handoffs).</li>
         <li><strong>Concurrent access via SQLite WAL:</strong> multiple coding agents can query the encrypted database simultaneously without locking the UI or opening network sockets.</li>
-        <li><strong>Live roll toggling:</strong> <code>pasteroll brain add/remove &lt;Roll&gt;</code> updates access on the very next tool call.</li>
+        <li><strong>Review sources before enabling:</strong> remove <code>Main</code> on published <code>beta.27</code>/<code>beta.26</code> builds so only your curated roll is shared.</li>
       </ul>
-      <a class="text-link" href="/guide/#agents">Setup commands &amp; config limits <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/agents/">Agent setup, permissions &amp; tool reference <span aria-hidden="true">→</span></a>
     </div>
     <div class="table-wrap">
       <table>

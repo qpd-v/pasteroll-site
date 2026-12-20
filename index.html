@@ -18,6 +18,22 @@
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Pasteroll",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11, Linux",
+  "softwareVersion": "0.1.0-beta.27",
+  "url": "https://pasteroll.com/",
+  "downloadUrl": "https://pasteroll.com/download/",
+  "softwareHelp": "https://pasteroll.com/agents/",
+  "license": "https://opensource.org/license/mit",
+  "isAccessibleForFree": true,
+  "description": "Local encrypted clipboard history at the pointer for Windows and Linux, with an optional read-only local MCP server over stdio."
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +50,7 @@
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Main navigation">
-      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
+      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/agents/">Agents</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
       <div class="nav-actions">
         <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         <a class="nav-download" href="/download/">Download</a>
@@ -277,37 +293,56 @@
   <div class="shell split-2">
     <div>
       <p class="eyebrow">Optional Local MCP Server</p>
-      <h2>Let Claude Code, Codex, or OpenCode read only the rolls you choose</h2>
+      <h2>Let Codex, Claude Code, OpenCode, or ChatGPT desktop read only what you choose</h2>
       <p class="lede"><code>pasteroll mcp</code> is built into the same executable—no companion daemon, no open TCP port, and off by default.</p>
       <ul class="checks">
-        <li><strong>Strictly read-only:</strong> exposes only <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code>. No tool can write, copy, paste, or delete.</li>
-        <li><strong>Opt-in per roll:</strong> share a dedicated <code>Work</code> or <code>Context</code> roll while keeping <code>Main</code> private. Changes apply immediately without restarting your agent.</li>
-        <li><strong>Pictures off by default:</strong> text length and clip counts are capped; images require explicit <code>include_images = true</code>.</li>
-        <li><strong>Clear trust boundary:</strong> Pasteroll sends nothing over the network, though any clip an agent reads may be sent to that agent's model provider.</li>
+        <li><strong>Strictly read-only:</strong> exposes read-only tools over local stdio. No tool can write, copy, paste, or delete clipboard history.</li>
+        <li><strong>Review sources first (beta.27/26 caveat):</strong> published <code>0.1.0-beta.27</code> (Windows) and <code>0.1.0-beta.26</code> (Linux) preselect <code>Main</code> in default config—remove <code>Main</code> and verify with <code>pasteroll brain status</code> before enabling.</li>
+        <li><strong>Pictures off by default:</strong> text length and clip counts are capped; images require explicit opt-in.</li>
+        <li><strong>Clear trust boundary:</strong> Pasteroll sends nothing over the network for MCP, though any connected client may send shared results to its model provider.</li>
       </ul>
-      <p class="note"><a class="text-link" href="/privacy/#agents">Read the MCP privacy model →</a></p>
+      <p class="note"><a class="text-link" href="/agents/">Full agent setup, tool reference &amp; safety guide →</a> · <a class="text-link" href="/privacy/#agents">MCP privacy model →</a></p>
     </div>
 
     <div class="code-tabs" data-tab-group>
-      <div class="code-tablist" role="tablist" aria-label="MCP harness configuration">
-        <button class="code-tab" role="tab" type="button" id="mtab-cli" aria-selected="true" aria-controls="mpane-cli">1. Enable &amp; Share</button>
+      <div class="code-tablist" role="tablist" aria-label="MCP client setup">
+        <button class="code-tab" role="tab" type="button" id="mtab-cli" aria-selected="true" aria-controls="mpane-cli">1. Review &amp; Enable</button>
+        <button class="code-tab" role="tab" type="button" id="mtab-codex" aria-selected="false" aria-controls="mpane-codex" tabindex="-1">Codex</button>
         <button class="code-tab" role="tab" type="button" id="mtab-claude" aria-selected="false" aria-controls="mpane-claude" tabindex="-1">Claude Code</button>
-        <button class="code-tab" role="tab" type="button" id="mtab-codex" aria-selected="false" aria-controls="mpane-codex" tabindex="-1">Codex TOML</button>
-        <button class="code-tab" role="tab" type="button" id="mtab-opencode" aria-selected="false" aria-controls="mpane-opencode" tabindex="-1">OpenCode JSON</button>
+        <button class="code-tab" role="tab" type="button" id="mtab-opencode" aria-selected="false" aria-controls="mpane-opencode" tabindex="-1">OpenCode</button>
+        <button class="code-tab" role="tab" type="button" id="mtab-chatgpt" aria-selected="false" aria-controls="mpane-chatgpt" tabindex="-1">ChatGPT desktop</button>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="mpane-cli" aria-labelledby="mtab-cli">
         <div class="code-panel-head">
-          <span>Shell — opt in and share one roll</span>
-          <button class="copy-inline" type="button" data-copy="pasteroll brain on
+          <span>Safe first-run for published beta.27 (Windows) / beta.26 (Linux)</span>
+          <button class="copy-inline" type="button" data-copy="pasteroll brain status
+pasteroll brain off
+pasteroll brain remove Main
 pasteroll brain add Work
 pasteroll brain status
+pasteroll brain on
 pasteroll mcp-config">Copy</button>
         </div>
-        <pre><code>pasteroll brain on          # master switch (off by default)
-pasteroll brain add Work    # share only the "Work" roll
-pasteroll brain status      # inspect shared rolls &amp; clip counts
-pasteroll mcp-config        # print exact harness entries with full exe path</code></pre>
+        <pre><code>pasteroll brain status        # inspect existing permissions first
+pasteroll brain off           # keep sharing off while changing sources
+pasteroll brain remove Main   # published beta.27/26 preselects Main — remove it!
+pasteroll brain add Work      # add only a dedicated roll you intend to share
+pasteroll brain status        # verify ONLY your chosen roll is listed
+pasteroll brain on            # enable only after verifying the list
+pasteroll mcp-config          # print exact entries with full installed path</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="mpane-codex" aria-labelledby="mtab-codex" hidden>
+        <div class="code-panel-head">
+          <span>~/.codex/config.toml (stdio)</span>
+          <button class="copy-inline" type="button" data-copy="[mcp_servers.pasteroll]
+command = &quot;pasteroll&quot;
+args = [&quot;mcp&quot;]">Copy</button>
+        </div>
+        <pre><code>[mcp_servers.pasteroll]
+command = "pasteroll"   # replace with full path from `pasteroll mcp-config`
+args = ["mcp"]          # append ["--db", "&lt;path&gt;"] for Portable/custom DB</code></pre>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="mpane-claude" aria-labelledby="mtab-claude" hidden>
@@ -315,25 +350,13 @@ pasteroll mcp-config        # print exact harness entries with full exe path</co
           <span>Claude Code CLI registration (stdio)</span>
           <button class="copy-inline" type="button" data-copy="claude mcp add pasteroll -- pasteroll mcp">Copy</button>
         </div>
-        <pre><code># Run `pasteroll mcp-config` to substitute the full installed executable path:
+        <pre><code># Run `pasteroll mcp-config` for the exact quoted installed path:
 claude mcp add pasteroll -- pasteroll mcp</code></pre>
-      </div>
-
-      <div class="code-tabpanel" role="tabpanel" id="mpane-codex" aria-labelledby="mtab-codex" hidden>
-        <div class="code-panel-head">
-          <span>~/.codex/config.toml</span>
-          <button class="copy-inline" type="button" data-copy="[mcp_servers.pasteroll]
-command = &quot;pasteroll&quot;
-args = [&quot;mcp&quot;]">Copy</button>
-        </div>
-        <pre><code>[mcp_servers.pasteroll]
-command = "pasteroll"   # or full path printed by `pasteroll mcp-config`
-args = ["mcp"]</code></pre>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="mpane-opencode" aria-labelledby="mtab-opencode" hidden>
         <div class="code-panel-head">
-          <span>opencode.json</span>
+          <span>opencode.json (local stdio)</span>
           <button class="copy-inline" type="button" data-copy="{
   &quot;mcp&quot;: {
     &quot;pasteroll&quot;: {
@@ -351,6 +374,21 @@ args = ["mcp"]</code></pre>
     }
   }
 }</code></pre>
+      </div>
+
+      <div class="code-tabpanel" role="tabpanel" id="mpane-chatgpt" aria-labelledby="mtab-chatgpt" hidden>
+        <div class="code-panel-head">
+          <span>ChatGPT desktop (Settings → MCP servers → STDIO)</span>
+          <button class="copy-inline" type="button" data-copy="# ChatGPT desktop -&gt; Settings -&gt; MCP servers -&gt; Add server -&gt; Type: STDIO
+Name:    pasteroll
+Command: pasteroll.exe   (paste full path from `pasteroll mcp-config`)
+Args:    mcp             (add `--db &lt;path&gt;` for Portable or custom profiles)">Copy</button>
+        </div>
+        <pre><code># ChatGPT desktop -&gt; Settings -&gt; MCP servers -&gt; Add server -&gt; Type: STDIO
+Name:    pasteroll
+Command: pasteroll.exe   (use full path from `pasteroll mcp-config`)
+Args:    mcp             (or `mcp --db "&lt;path&gt;"` for Portable/custom DB)
+# Also shares ~/.codex/config.toml on supported builds.</code></pre>
       </div>
     </div>
   </div>
@@ -417,7 +455,7 @@ args = ["mcp"]</code></pre>
         <a href="/features/">Features &amp; workflows</a>
         <a href="/download/">Downloads &amp; SHA-256</a>
         <a href="/guide/">Install &amp; shortcut guide</a>
-        <a href="/guide/#agents">MCP agent brain</a>
+        <a href="/agents/">Agents &amp; MCP setup</a>
       </div>
       <div>
         <h2>Project</h2>
