@@ -14,7 +14,5 @@ node_modules
 Thumbs.db
 *.log
 
-# Preserve original feature recordings locally without publishing them.
-assets/media
 .codex-remote-attachments
 .checks

@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download — Pasteroll</title>
-<meta name="description" content="Download Pasteroll for Windows 10 or 11, Linux X11 or XWayland, or the experimental GNOME 46 Wayland build.">
-
+<title>Download &amp; Checksums — Pasteroll</title>
+<meta name="description" content="Download Pasteroll for Windows 10/11 (Setup EXE or Portable ZIP), Linux X11 (.tar.gz or .deb), or GNOME 46 Wayland, with inline SHA-256 checksums.">
 <meta name="theme-color" content="#1f1713">
 <link rel="canonical" href="https://pasteroll.com/download/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -13,8 +12,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pasteroll">
-<meta property="og:title" content="Download — Pasteroll">
-<meta property="og:description" content="Download Pasteroll for Windows 10 or 11, Linux X11 or XWayland, or the experimental GNOME 46 Wayland build.">
+<meta property="og:title" content="Download &amp; Checksums — Pasteroll">
+<meta property="og:description" content="Download Pasteroll for Windows 10/11 (Setup EXE or Portable ZIP), Linux X11 (.tar.gz or .deb), or GNOME 46 Wayland, with inline SHA-256 checksums.">
 <meta property="og:url" content="https://pasteroll.com/download/">
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,81 +23,285 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Pasteroll home">
-      <img src="/assets/favicon-64.png" width="30" height="30" alt="">
-      <span>pasteroll</span>
-    </a>
+    <div class="brand-cluster">
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="30" height="30" alt="">
+        <span>pasteroll</span>
+      </a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Main navigation">
-      <a href="/features/">Features</a><a href="/guide/">Guide</a><a href="/changelog/">Changelog</a><a class="nav-download" href="/download/" aria-current="page">Download</a>
-      <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-download" href="/download/" aria-current="page">Download</a>
+      </div>
     </nav>
   </div>
 </header>
-<main id="main"><section class="page-hero download-hero"><div class="shell">
-  <h1>Pasteroll 0.1.0-beta.27, six packages for Windows and Linux</h1>
-  <p class="lede">Choose a Windows installer or portable ZIP (<code>0.1.0-beta.27</code>), a Linux X11 package (<code>0.1.0-beta.26</code>), or the experimental GNOME 46 Wayland build (<code>0.1.0-beta.26</code>). All six are in public beta.</p>
-  <div class="hero-links"><a class="text-link" href="https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.27" rel="noopener">Release notes and testing status <span aria-hidden="true">↗</span></a><a class="text-link" href="https://pasteroll.com/assets/SHA256SUMS" rel="noopener">SHA256SUMS <span aria-hidden="true">↗</span></a></div>
-</div></section>
-
-<nav class="page-index shell" aria-label="Download sections"><a href="#windows">Windows</a><a href="#linux">Linux X11</a><a href="#gnome">GNOME 46</a><a href="#verify">SHA-256</a></nav>
-
-<section class="section download-section" id="windows"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">Windows 10 / 11 · 64-bit</p><h2>Windows: account install or portable data folder</h2></div><span class="tag stable">Current</span></div>
-  <p class="section-intro">Setup installs Pasteroll for your account by default and needs no administrator rights. The portable ZIP keeps its data in the adjacent <code>data</code> folder.</p>
-  <div class="package-grid">
-    <article class="package"><div><h3>Installer (.exe) for one account or all users</h3><p>Adds a Start menu shortcut, offers a desktop shortcut, and uses the standard Windows uninstaller. Installing for every user requires UAC.</p><p class="file">pasteroll-0.1.0-beta.27-windows-x64-setup.exe</p></div><a class="button primary" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.27-windows-x64-setup.exe">Download installer</a></article>
-    <article class="package"><div><h3>Portable (.zip) keeps history in the data folder</h3><p>Extract the ZIP and run the program. The included <code>portable.txt</code> keeps history and settings beside it.</p><p class="file">pasteroll-0.1.0-beta.27-windows-x64-portable.zip</p></div><a class="button quiet" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.27-windows-x64-portable.zip">Download portable ZIP</a></article>
+<main id="main"><section class="page-hero compact download-hero">
+  <div class="shell">
+    <p class="eyebrow">Public Beta Packages · Direct &amp; Mirrored</p>
+    <h1>Download Pasteroll</h1>
+    <p class="lede">Windows 10/11 is at <code>0.1.0-beta.27</code>; Linux X11 and experimental GNOME 46 Wayland packages are at <code>0.1.0-beta.26</code>. Every package includes its exact size and SHA-256 digest below.</p>
+    <div class="hero-links">
+      <a class="text-link" href="https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.27" rel="noopener">GitHub release notes &amp; testing status <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="https://pasteroll.com/assets/SHA256SUMS" rel="noopener">Raw SHA256SUMS file <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#verify">Jump to full checksum table <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <div class="callout"><strong>Windows SmartScreen</strong><p>This beta is unsigned, so Windows may show a SmartScreen warning. Compare the SHA-256 value first. To continue, choose <b>More info</b>, then <b>Run anyway</b>. Clipboard and keyboard access can also make antivirus tools suspicious.</p></div>
-</div></section>
+</section>
 
-<section class="section download-section" id="linux"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">x86-64 · static archive or Debian package</p><h2>Linux X11 and XWayland</h2></div><span class="tag">X11 package</span></div>
-  <p class="section-intro">These packages need an X11 session or XWayland. The archive is a static build. The Debian package is for Debian, Ubuntu and compatible distributions.</p>
-  <div class="package-grid">
-    <article class="package"><div><h3>Static archive with install.sh for one user or all users</h3><p>Includes <code>install.sh</code> for a per-user or system installation. Runs on other x86-64 distributions with X11.</p><p class="file">pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz</p></div><a class="button primary" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz">Download archive</a></article>
-    <article class="package"><div><h3>Debian / Ubuntu (.deb) keeps history after removal</h3><p>Installs through your package manager. History and settings remain when the package is removed.</p><p class="file">pasteroll_0.1.0-beta.26_amd64.deb</p></div><a class="button quiet" href="https://pasteroll.com/downloads/pasteroll_0.1.0-beta.26_amd64.deb">Download .deb</a></article>
+<div class="subnav-bar">
+  <nav class="page-index shell" aria-label="Download platforms">
+    <a href="#windows">Windows 10 / 11 (beta.27)</a>
+    <a href="#linux">Linux X11 (beta.26)</a>
+    <a href="#gnome">GNOME 46 Wayland (beta.26)</a>
+    <a href="#verify">Verify SHA-256</a>
+  </nav>
+</div>
+
+<section class="section">
+  <div class="shell">
+    <div class="platform-block" id="windows">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">Windows 10 / 11 · x86-64 · Version 0.1.0-beta.27</p>
+          <h2>Windows installer and portable folder</h2>
+        </div>
+        <span class="tag stable">Current · 0.1.0-beta.27</span>
+      </div>
+      <div class="package-grid">
+        <article class="package-card recommended">
+          <div>
+            <div class="package-top">
+              <h3>Setup Installer (.exe)</h3>
+              <span class="tag accent-tag">Recommended</span>
+            </div>
+            <p>Installs per-user in <code>%LOCALAPPDATA%\Programs\Pasteroll</code> by default (no administrator prompt), or system-wide with UAC. Supports signed in-app tray updates and clean Windows uninstall.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll-0.1.0-beta.27-windows-x64-setup.exe</span><span>4.71 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: 4bf095b21950…85fc7b9d</span><button class="copy-inline" type="button" data-copy="4bf095b219502a89ec5926dc1af146c552296b00285339b14160f89685fc7b9d">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button primary" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.27-windows-x64-setup.exe">Download Windows Setup</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Portable Archive (.zip)</h3>
+              <span class="tag">Zero registry writes</span>
+            </div>
+            <p>Extract anywhere and run <code>pasteroll.exe</code>. The included <code>portable.txt</code> keeps encrypted history and settings inside the adjacent <code>data</code> folder (still DPAPI-bound to your Windows account).</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll-0.1.0-beta.27-windows-x64-portable.zip</span><span>4.22 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: 5132a4da94a3…e6d5cf0f</span><button class="copy-inline" type="button" data-copy="5132a4da94a3633ab225dbc88a9900d707bcb768978d1dddc53d4873e6d5cf0f">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.27-windows-x64-portable.zip">Download Portable ZIP</a>
+          </div>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Windows SmartScreen note</strong>
+        <p>Beta installers are not Authenticode-signed yet, so SmartScreen may show "Windows protected your PC". Verify the SHA-256 hash first, then choose <strong>More info → Run anyway</strong>. Subsequent tray updates verify an offline ECDSA P-256 maintainer signature automatically.</p>
+      </div>
+    </div>
+
+    <div class="platform-block" id="linux">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">Linux x86-64 · X11 / Xorg · Version 0.1.0-beta.26</p>
+          <h2>Linux X11 static archive and Debian package</h2>
+        </div>
+        <span class="tag">X11 · 0.1.0-beta.26</span>
+      </div>
+      <div class="package-grid">
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Static Archive (.tar.gz)</h3>
+              <span class="tag">Any x86-64 distro</span>
+            </div>
+            <p>Static musl binary with <code>install.sh</code> for per-user (<code>~/.local/bin</code>) or system-wide installation. Optional runtime helpers: <code>tesseract-ocr</code> for OCR and <code>zenity</code> / <code>kdialog</code> for Save As dialogs.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz</span><span>4.63 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: effec4ab9add…00fbc4bc</span><button class="copy-inline" type="button" data-copy="effec4ab9addb073f285bd270e6919a9028284a9263d102e58c043b700fbc4bc">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button primary" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz">Download Linux .tar.gz</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Debian / Ubuntu (.deb)</h3>
+              <span class="tag">amd64</span>
+            </div>
+            <p>Installs via <code>sudo dpkg -i</code> with desktop entry and icon. Removing the package with <code>dpkg -r pasteroll</code> preserves your encrypted history in <code>~/.local/share/pasteroll</code>.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll_0.1.0-beta.26_amd64.deb</span><span>3.59 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: 6e121d5797d0…f6718e56</span><button class="copy-inline" type="button" data-copy="6e121d5797d0e0c97206effcee7b0f9f8b91ba3e621b739f7e6f0eb3f6718e56">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="https://pasteroll.com/downloads/pasteroll_0.1.0-beta.26_amd64.deb">Download .deb Package</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Check your session with <code>echo $XDG_SESSION_TYPE</code> (must be <code>x11</code>; select "Ubuntu on Xorg" / "GNOME on Xorg" at login if needed). <a href="/guide/#linux">Linux install instructions →</a></p>
+    </div>
+
+    <div class="platform-block" id="gnome">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">GNOME 46 Only · Experimental Native Wayland · Version 0.1.0-beta.26</p>
+          <h2>GNOME 46 Wayland companion packages</h2>
+        </div>
+        <span class="tag warning">Experimental · 0.1.0-beta.26</span>
+      </div>
+      <div class="callout">
+        <strong>Requires GNOME 46 and matched protocol-4 Shell companion</strong>
+        <p>Other GNOME versions and other Wayland compositors are not supported. The GNOME <code>.deb</code> and X11 <code>.deb</code> are alternatives (not co-installable). Pointer activation uses an optional admin-enabled <code>uinput</code> helper (starts disabled); keyboard activation uses <kbd>Ctrl+Shift+Space</kbd>.</p>
+      </div>
+      <div class="package-grid">
+        <article class="package-card">
+          <div>
+            <h3>GNOME 46 Development Archive (.tar.gz)</h3>
+            <p>App, GNOME Shell extension (<code>pasteroll@pasteroll.com</code>), and optional host input helper scripts for manual setup.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll-0.1.0-beta.26-linux-x86_64-gnome-development.tar.gz</span><span>5.42 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: 053c4427f190…56079982</span><button class="copy-inline" type="button" data-copy="053c4427f190fbbaeabe82195144af97f32935922f24119c2938e67656079982">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.26-linux-x86_64-gnome-development.tar.gz">Download GNOME Archive</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <h3>GNOME 46 Development Package (.deb)</h3>
+            <p>Requires GNOME 46, glibc 2.34+, <code>libevdev2</code>, and systemd. Leaves <code>pasteroll-input.service</code> disabled until explicitly enabled.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: pasteroll_0.1.0-beta.26_amd64-gnome-development.deb</span><span>3.81 MiB</span></div>
+              <div class="package-meta-row"><span>SHA-256: 603125e4aca2…d4294433</span><button class="copy-inline" type="button" data-copy="603125e4aca2af947fc48f97b2d70acb5ff3244f3a4c499eaa704009d4294433">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="https://pasteroll.com/downloads/pasteroll_0.1.0-beta.26_amd64-gnome-development.deb">Download GNOME .deb</a>
+          </div>
+        </article>
+      </div>
+    </div>
   </div>
-  <p class="section-note">If you are not sure which session is running, <code>echo $XDG_SESSION_TYPE</code> prints <code>x11</code> or <code>wayland</code>. <a href="/guide/#linux">Read the Linux install steps</a>.</p>
-</div></section>
+</section>
 
-<section class="section download-section" id="gnome"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">GNOME 46 only · experimental</p><h2>GNOME 46 Wayland, with a companion and optional mouse helper</h2></div><span class="tag warning">Experimental</span></div>
-  <p class="section-intro">The package contains the app, a GNOME Shell companion, and an optional host input helper that an administrator must enable. Mouse activation needs the helper. Keyboard mode uses <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd>.</p>
-  <div class="callout warning"><strong>Both the app and the companion need protocol 4</strong><p>Other GNOME versions and Wayland compositors are not supported. Testing has not covered physical mouse-helper devices, login or lock screens, suspend, or mixed-DPI layouts. The GNOME <code>.deb</code> replaces the X11 package; they are alternatives.</p></div>
-  <div class="package-grid">
-    <article class="package"><div><h3>GNOME development archive for manual installation</h3><p>x86-64 app, companion and helper package for manual installation.</p><p class="file">pasteroll-0.1.0-beta.26-linux-x86_64-gnome-development.tar.gz</p></div><a class="button primary" href="https://pasteroll.com/downloads/pasteroll-0.1.0-beta.26-linux-x86_64-gnome-development.tar.gz">Download GNOME archive</a></article>
-    <article class="package"><div><h3>GNOME development .deb starts with the helper disabled</h3><p>amd64. Requires GNOME 46, glibc 2.34+, libevdev2 and systemd. The helper remains disabled after a fresh install.</p><p class="file">pasteroll_0.1.0-beta.26_amd64-gnome-development.deb</p></div><a class="button quiet" href="https://pasteroll.com/downloads/pasteroll_0.1.0-beta.26_amd64-gnome-development.deb">Download GNOME .deb</a></article>
+<section class="section alt" id="verify">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <p class="eyebrow">Cryptographic Verification</p>
+        <h2>SHA-256 checksums for all current release artifacts</h2>
+        <p>Compare your download against the table below or verify directly against <a href="https://pasteroll.com/assets/SHA256SUMS">SHA256SUMS</a>. Portable self-updates on Windows also verify the bare <code>windows-x64.exe</code> listed here.</p>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="code-block">
+        <span class="code-label">Windows PowerShell</span>
+        <button class="copy" type="button" data-copy="Get-FileHash .\pasteroll-0.1.0-beta.27-windows-x64-setup.exe -Algorithm SHA256">Copy</button>
+        <pre><code>Get-FileHash .\pasteroll-0.1.0-beta.27-windows-x64-setup.exe -Algorithm SHA256</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="code-label">Linux</span>
+        <button class="copy" type="button" data-copy="sha256sum -c SHA256SUMS --ignore-missing">Copy</button>
+        <pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+      </div>
+    </div>
+
+    <div class="table-wrap note">
+      <table>
+        <thead>
+          <tr>
+            <th>Artifact Filename</th>
+            <th>Size</th>
+            <th>SHA-256 Digest</th>
+            <th class="act-cell">Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono-cell">pasteroll-0.1.0-beta.27-windows-x64-setup.exe</td><td class="size-cell">4.71 MiB</td><td class="hash-cell"><code>4bf095b219502a89ec5926dc1af146c552296b00285339b14160f89685fc7b9d</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="4bf095b219502a89ec5926dc1af146c552296b00285339b14160f89685fc7b9d">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll-0.1.0-beta.27-windows-x64-portable.zip</td><td class="size-cell">4.22 MiB</td><td class="hash-cell"><code>5132a4da94a3633ab225dbc88a9900d707bcb768978d1dddc53d4873e6d5cf0f</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="5132a4da94a3633ab225dbc88a9900d707bcb768978d1dddc53d4873e6d5cf0f">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll-0.1.0-beta.27-windows-x64.exe</td><td class="size-cell">6.65 MiB</td><td class="hash-cell"><code>54db9ee3c2ef7576de481fee34e3a3a23c64dfa8f9315bf7b7467be2ac9751d8</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="54db9ee3c2ef7576de481fee34e3a3a23c64dfa8f9315bf7b7467be2ac9751d8">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz</td><td class="size-cell">4.63 MiB</td><td class="hash-cell"><code>effec4ab9addb073f285bd270e6919a9028284a9263d102e58c043b700fbc4bc</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="effec4ab9addb073f285bd270e6919a9028284a9263d102e58c043b700fbc4bc">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll_0.1.0-beta.26_amd64.deb</td><td class="size-cell">3.59 MiB</td><td class="hash-cell"><code>6e121d5797d0e0c97206effcee7b0f9f8b91ba3e621b739f7e6f0eb3f6718e56</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="6e121d5797d0e0c97206effcee7b0f9f8b91ba3e621b739f7e6f0eb3f6718e56">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll-0.1.0-beta.26-linux-x86_64-gnome-development.tar.gz</td><td class="size-cell">5.42 MiB</td><td class="hash-cell"><code>053c4427f190fbbaeabe82195144af97f32935922f24119c2938e67656079982</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="053c4427f190fbbaeabe82195144af97f32935922f24119c2938e67656079982">Copy hash</button></td></tr>
+<tr><td class="mono-cell">pasteroll_0.1.0-beta.26_amd64-gnome-development.deb</td><td class="size-cell">3.81 MiB</td><td class="hash-cell"><code>603125e4aca2af947fc48f97b2d70acb5ff3244f3a4c499eaa704009d4294433</code></td><td class="act-cell"><button class="copy-inline" type="button" data-copy="603125e4aca2af947fc48f97b2d70acb5ff3244f3a4c499eaa704009d4294433">Copy hash</button></td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-  <p class="section-note">The <a href="https://github.com/qpd-v/pasteroll/blob/main/extensions/INPUT_HELPER.md">GNOME setup guide</a> covers extension and helper permissions.</p>
-</div></section>
-
-<section class="section verify-section" id="verify"><div class="shell verify-grid">
-  <div><h2>Check every download against SHA256SUMS</h2><p><a href="https://pasteroll.com/assets/SHA256SUMS">SHA256SUMS</a> lists all six installation packages, plus the bare Windows program used by portable updates. Compare each line with the hash of the file you downloaded.</p><p><a class="text-link" href="https://github.com/qpd-v/pasteroll/releases/tag/v0.1.0-beta.27" rel="noopener">Release notes and testing status <span aria-hidden="true">↗</span></a></p></div>
-  <div class="commands"><div class="code-block"><span class="code-label">PowerShell</span><button class="copy" type="button" data-copy="Get-FileHash .\pasteroll-0.1.0-beta.27-windows-x64-setup.exe -Algorithm SHA256">Copy</button><pre><code>Get-FileHash .\pasteroll-0.1.0-beta.27-windows-x64-setup.exe -Algorithm SHA256</code></pre></div><div class="code-block"><span class="code-label">Linux</span><button class="copy" type="button" data-copy="sha256sum -c SHA256SUMS --ignore-missing">Copy</button><pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre></div></div>
-</div></section>
-
-<section class="section final-cta"><div class="shell cta-panel"><div><h2>Install steps for the file you downloaded</h2><p>The Guide covers the Windows installer and portable build, the Linux archive and Debian package, GNOME companion setup, updates and common problems.</p></div><div class="cta-actions"><a class="button primary" href="/guide/">Read the guide</a><a class="button quiet" href="/features/">Browse features</a></div></div></section>
+</section>
 </main>
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label="Pasteroll home"><img src="/assets/favicon-64.png" width="28" height="28" alt=""><span>pasteroll</span></a>
-      <p>A clipboard history for Windows and Linux. Open source under MIT or Apache-2.0.</p>
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="28" height="28" alt="">
+        <span>pasteroll</span>
+      </a>
+      <p>Local, encrypted clipboard history you scroll at the pointer. Single native Rust executable for Windows 10/11 and Linux.</p>
+      <p class="footer-tech">Release key ECDSA P-256: <code>4c78c3487cccaa16</code></p>
     </div>
     <div class="footer-links">
-      <div><h2>Use Pasteroll</h2><a href="/features/">Features</a><a href="/download/">Download</a><a href="/guide/">Guide</a></div>
-      <div><h2>Source</h2><a href="/changelog/">Release notes</a><a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub</a><a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report a bug</a></div>
-      <div><h2>Policies</h2><a href="/privacy/">Privacy</a><a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">Security</a><a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">License</a></div>
+      <div>
+        <h2>Product</h2>
+        <a href="/features/">Features &amp; workflows</a>
+        <a href="/download/">Downloads &amp; SHA-256</a>
+        <a href="/guide/">Install &amp; shortcut guide</a>
+        <a href="/guide/#agents">MCP agent brain</a>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <a href="/changelog/">Release changelog</a>
+        <a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report an issue ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/RELEASING.md" rel="noopener">Build &amp; release docs ↗</a>
+      </div>
+      <div>
+        <h2>Trust &amp; Legal</h2>
+        <a href="/privacy/">Privacy &amp; disk layout</a>
+        <a href="/privacy/#threat-model">Threat model</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">MIT / Apache-2.0</a>
+      </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll 0.1.0-beta.27 · MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>
 </footer>
+<div class="lightbox" id="media-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-bar">
+      <p class="lightbox-title" id="lightbox-caption">Preview</p>
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close preview">Esc · Close</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </div>
+</div>
 <script src="/script.js" defer></script>
 </body>
 </html>

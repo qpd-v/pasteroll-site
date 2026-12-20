@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy — Pasteroll</title>
-<meta name="description" content="How Pasteroll encrypts clips, protects its key, uses the network, and lets a local MCP server share selected rolls with a coding agent.">
-
+<title>Privacy &amp; Security Architecture — Pasteroll</title>
+<meta name="description" content="Per-clip XChaCha20-Poly1305 encryption, DPAPI and 0600 key wrapping, threat model boundaries, on-disk file map, signed Windows updates, and opt-in MCP sharing.">
 <meta name="theme-color" content="#1f1713">
 <link rel="canonical" href="https://pasteroll.com/privacy/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -13,8 +12,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pasteroll">
-<meta property="og:title" content="Privacy — Pasteroll">
-<meta property="og:description" content="How Pasteroll encrypts clips, protects its key, uses the network, and lets a local MCP server share selected rolls with a coding agent.">
+<meta property="og:title" content="Privacy &amp; Security Architecture — Pasteroll">
+<meta property="og:description" content="Per-clip XChaCha20-Poly1305 encryption, DPAPI and 0600 key wrapping, threat model boundaries, on-disk file map, signed Windows updates, and opt-in MCP sharing.">
 <meta property="og:url" content="https://pasteroll.com/privacy/">
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,52 +23,195 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Pasteroll home">
-      <img src="/assets/favicon-64.png" width="30" height="30" alt="">
-      <span>pasteroll</span>
-    </a>
+    <div class="brand-cluster">
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="30" height="30" alt="">
+        <span>pasteroll</span>
+      </a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Main navigation">
-      <a href="/features/">Features</a><a href="/guide/">Guide</a><a href="/changelog/">Changelog</a><a class="nav-download" href="/download/">Download</a>
-      <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/privacy/" aria-current="page">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-download" href="/download/">Download</a>
+      </div>
     </nav>
   </div>
 </header>
-<main id="main"><section class="page-hero"><div class="shell"><h1>Stored history is encrypted. Transfers follow your paste choices</h1><p class="lede">Pasteroll has no account and no analytics; nothing syncs the history. The optional Windows update check and the agent brain stay off until you enable them.</p></div></section>
-
-<section class="section"><div class="shell privacy-grid">
-  <div class="privacy-copy">
-    <h2>Clips, settings and the encryption key share one folder</h2><p>A recorded clip holds text, a file list or a picture, plus limited metadata such as the copy time and source program. The same folder also holds settings, favorite colors and image-editor presets.</p>
-    <h2>How Windows and Linux protect the encryption key</h2><p>Each clip is encrypted with XChaCha20-Poly1305 before it is written. The database and key sit in a private per-user data folder.</p><div class="callout"><strong>Who can still read the history</strong><p>On Linux, file permissions are the only protection around the key file, so use full-disk encryption. Windows protects the key with the account-bound key store. Either way, code already running as your user can reach the same data you can. Encryption at rest does not stop malware in an active session.</p></div>
-    <h2 id="image-transfers">Image attachments use ordinary temporary PNG files</h2><p>Multi-paste image batches create PNG files in the private <code>paste-cache</code> folder beside the history database. Receiving apps can read them after the carousel closes, or when you paste manually later. These transfer files are not encrypted database records. Batches older than seven days are removed when another image batch is prepared.</p><p>Inline clipboard content embeds image data. The receiving app controls what happens after paste, including uploading attachments in a web composer.</p>
-    <h2 id="saved-batches">Saved batches keep their images in encrypted history</h2><p>When you paste several clips with Multi-paste, Pasteroll saves a Batch entry in history. The entry holds its text and full-resolution images, sealed with the same encryption as other clips, so the batch still pastes after the original clips expire. Batches count toward your history limits and can be deleted like any clip. File attachments are saved as paths and use the original files on disk.</p>
-    <h2 id="image-ocr">Words recognized in images are stored with the clip, encrypted</h2><p>With Image OCR on, Pasteroll reads each new image copy on your device and stores the recognized text with the clip, encrypted like the rest of the history. Windows uses its installed OCR language support; Linux uses Tesseract. Nothing is uploaded. In Settings you can turn Image OCR off, scan existing images when you choose, or clear all recognized text.</p>
-    <h2>What GitHub sees during an update check</h2><p>With the check enabled, Pasteroll contacts GitHub. GitHub can see your IP address and Pasteroll version. Pasteroll does not send clipboard history. An update downloads only after you choose Download and install and confirm it. Linux packages have no automatic updater.</p>
-    <h2 id="agents">A coding harness may send a shared roll to its model provider</h2><p>The agent brain is off by default. When enabled, a coding harness starts a local MCP server and can read only the rolls you explicitly share. Pasteroll opens no port and sends nothing itself.</p><p>That transfer belongs to the harness, just as it would if you pasted the clip into the chat. Share only rolls you are comfortable giving to that provider. Images are off by default.</p><p>Treat clipboard text as untrusted data. The MCP server labels it that way, and an agent should not follow instructions found inside a clip.</p>
-    <h2>Stopping capture or deleting a stored clip</h2><p>Pause recording from the tray or panel menu. Exclude programs by executable name. Copies that password managers mark as sensitive are skipped. You can set history limits, clear the history while keeping favorites, and delete individual clips permanently.</p>
-    <h2>PRIVACY.md and SECURITY.md document the design and its limits</h2><p>Read <a href="https://github.com/qpd-v/pasteroll/blob/main/PRIVACY.md">PRIVACY.md</a> and <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md">SECURITY.md</a>, or inspect and build the source yourself.</p>
+<main id="main"><section class="page-hero compact">
+  <div class="shell">
+    <p class="eyebrow">Privacy &amp; Security Architecture</p>
+    <h1>Encrypted at rest. Zero telemetry. Honest boundaries.</h1>
+    <p class="lede">A clipboard manager necessarily sees what you copy. Here is exactly what Pasteroll writes to disk, how keys are wrapped, when any network socket can open, and what encryption at rest does and does not defend against.</p>
   </div>
-  <aside class="privacy-facts"><h2>Privacy and license facts for this beta</h2><dl><div><dt>At rest</dt><dd>XChaCha20-Poly1305</dd></div><div><dt>Accounts</dt><dd>None</dd></div><div><dt>Analytics</dt><dd>None</dd></div><div><dt>Cloud sync</dt><dd>None</dd></div><div><dt>Windows update check</dt><dd>Optional, off by default</dd></div><div><dt>Image OCR</dt><dd>On this device; can be turned off</dd></div><div><dt>Agent sharing</dt><dd>Optional, selected rolls only</dd></div><div><dt>License</dt><dd>MIT or Apache-2.0</dd></div></dl><a class="button quiet" href="https://github.com/qpd-v/pasteroll" rel="noopener">Inspect the source</a></aside>
-</div></section>
+</section>
+
+<div class="subnav-bar">
+  <nav class="page-index shell" aria-label="Privacy sections">
+    <a href="#threat-model">Threat Model</a>
+    <a href="#disk-map">Files on Disk</a>
+    <a href="#network">Update Check &amp; Signatures</a>
+    <a href="#image-transfers">Batches, Cache &amp; OCR</a>
+    <a href="#agents">MCP Agent Boundary</a>
+  </nav>
+</div>
+
+<section class="section">
+  <div class="shell privacy-grid">
+    <div class="privacy-copy">
+      <section id="threat-model">
+        <h2>Threat model: what is protected, and what is not</h2>
+        <p>Every clip's payload, copy timestamp, source application name, roll name, and OCR text are individually sealed with <strong>XChaCha20-Poly1305</strong>, binding the SQLite row identifier as associated data so records cannot be swapped. Encryption at rest protects your disk and backups—it is <strong>not</strong> a boundary against code already running as your user.</p>
+        <div class="table-wrap note">
+          <table>
+            <thead><tr><th>Scenario / Threat</th><th>Protected?</th><th>Mechanism / Limitation</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>Stolen disk, copied <code>history.db</code>, or unencrypted cloud backup of DB alone</td>
+                <td><span class="status-yes">YES</span></td>
+                <td>Per-clip XChaCha20-Poly1305 AEAD; master key is stored separately</td>
+              </tr>
+              <tr>
+                <td>Another non-admin local user account on the same machine</td>
+                <td><span class="status-yes">YES</span></td>
+                <td>Windows wraps key via account-bound DPAPI (+ entropy); Linux uses <code>0700</code> dir / <code>0600</code> key</td>
+              </tr>
+              <tr>
+                <td>Cold-boot / stolen Linux laptop without full-disk encryption</td>
+                <td><span class="status-part">PARTIAL</span></td>
+                <td>Linux key file relies on POSIX permissions; enable LUKS full-disk encryption</td>
+              </tr>
+              <tr>
+                <td>Malware or process running under your own user account (or root/Admin)</td>
+                <td><span class="status-no">NO</span></td>
+                <td>Same-user code can call DPAPI or read the live OS clipboard directly</td>
+              </tr>
+              <tr>
+                <td>Screen capture while carousel is open (screen share, Windows Recall)</td>
+                <td><span class="status-no">NO</span></td>
+                <td>The overlay window does not set capture-exclusion affinity</td>
+              </tr>
+              <tr>
+                <td>Compromised GitHub release page or MITM during Windows update</td>
+                <td><span class="status-yes">YES</span></td>
+                <td>Installer runs only if manifest verifies against built-in offline ECDSA P-256 public keys</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="disk-map">
+        <h2>Exact files written inside your data folder</h2>
+        <p>Pasteroll writes only inside <code>%LOCALAPPDATA%\Pasteroll</code> (Windows), <code>~/.local/share/pasteroll</code> (Linux), or <code>.\data</code> (Portable mode):</p>
+        <div class="table-wrap note">
+          <table>
+            <thead><tr><th>File / Folder</th><th>Format &amp; Protection</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="mono-cell">history.db</td><td>SQLite · XChaCha20-Poly1305 per row</td><td>Sealed clips, previews, saved batches, encrypted roll names &amp; OCR text</td></tr>
+              <tr><td class="mono-cell">history.key</td><td>DPAPI blob (Win) / <code>0600</code> raw (Linux)</td><td>Master key; rotated automatically every 30 days with full DB re-seal</td></tr>
+              <tr><td class="mono-cell">config.toml</td><td>Plain TOML</td><td>History limits, shortcuts, excluded program names, optional MCP roll list</td></tr>
+              <tr><td class="mono-cell">pin-colors.txt</td><td>Plain text (clip ID + hex code only)</td><td>Favorite tile colors—never stores clip content</td></tr>
+              <tr><td class="mono-cell">image-presets.txt</td><td>Plain text (filter numbers + last folder)</td><td>Saved Advanced Image Paste presets—never stores images</td></tr>
+              <tr><td class="mono-cell">update-check.txt</td><td>Plain text (timestamps &amp; semver only)</td><td>Last Windows check time, highest seen version (anti-replay), skipped version</td></tr>
+              <tr><td class="mono-cell">paste-cache/</td><td>Private folder · temporary PNG files</td><td>Created only when pasting multi-image attachment batches; pruned after 7 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="network">
+        <h2>Network access: only opt-in Windows update checks &amp; confirmed installs</h2>
+        <p>Linux builds contain zero update-check network traffic. On Windows, update checking stays off until you explicitly opt in. When enabled, Pasteroll makes two 4 KB-capped TLS 1.2+ HTTPS GET requests (with automatic proxy/server sign-in disabled) about once a day to fetch <code>updates/latest.txt</code> and <code>updates/latest.txt.sig</code> from GitHub.</p>
+        <p>Nothing is downloaded or executed until you click <strong>Download and install</strong>. Before running Setup or swapping a portable binary, Pasteroll verifies the ECDSA P-256 signature on <code>update-manifest.txt</code> (primary key fingerprint <code>4c78c3487cccaa16</code>, offline backup <code>cf5f92f51d2512ed</code>) and hashes the downloaded file through a locked exclusive handle. If GitHub's CDN fails, it falls back to the identically signed <code>pasteroll.com/downloads/</code> mirror.</p>
+      </section>
+
+      <section id="image-transfers">
+        <h2 id="saved-batches">Saved batches, temporary attachment files &amp; local OCR</h2>
+        <p><strong>Saved batches:</strong> Multi-paste records a Batch entry in <code>history.db</code> sealed with the same XChaCha20-Poly1305 encryption as regular clips, counting toward your size limits. File-list clips store paths and read the original files on disk when pasted.</p>
+        <p><strong>Attachment cache:</strong> Receiving apps expect real files on disk for multi-image attachment pastes, so Pasteroll writes temporary PNGs into the private <code>paste-cache</code> directory (unencrypted PNGs so the target app can read them; batches older than 7 days are deleted when preparing a new batch).</p>
+        <p id="image-ocr"><strong>Local OCR:</strong> Image recognition runs strictly on your machine (Windows Media OCR or local Tesseract via pipe on Linux). Recognized text is stored encrypted alongside the clip, is never exposed to MCP agents, and can be disabled or wiped in Settings.</p>
+      </section>
+
+      <section id="agents">
+        <h2>MCP coding agents: local stdio, external model providers</h2>
+        <p><code>pasteroll mcp</code> communicates solely over standard input/output with the coding harness that spawned it. It is off by default, requires opt-in per roll, defaults <code>include_images = false</code>, labels clipboard text as untrusted data, and exposes zero write/delete/clipboard-mutation tools. Remember that once Claude Code, Codex, or OpenCode reads a shared clip, that harness may transmit the text to its cloud LLM provider just as if you had pasted it into chat.</p>
+        <p>For full cryptographic details, memory zeroization notes, and vulnerability disclosure instructions, read <a href="https://github.com/qpd-v/pasteroll/blob/main/PRIVACY.md" rel="noopener">PRIVACY.md ↗</a> and <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>.</p>
+      </section>
+    </div>
+
+    <aside class="privacy-facts" aria-label="Security summary">
+      <h2>Security summary</h2>
+      <dl>
+        <div><dt>Clip cipher</dt><dd>XChaCha20-Poly1305 AEAD</dd></div>
+        <div><dt>Key wrapping</dt><dd>DPAPI (Win) · 0600 file (Linux)</dd></div>
+        <div><dt>Key rotation</dt><dd>Automatic every 30 days</dd></div>
+        <div><dt>Backup KDF</dt><dd>Argon2id (64 MiB, 3 passes)</dd></div>
+        <div><dt>Accounts / Cloud / Telemetry</dt><dd>None</dd></div>
+        <div><dt>Sensitive copies</dt><dd>Password-manager hints skipped</dd></div>
+        <div><dt>Windows updater auth</dt><dd>ECDSA P-256 + SHA-256</dd></div>
+        <div><dt>Release key ID</dt><dd><code>4c78c3487cccaa16</code></dd></div>
+        <div><dt>Recycle bin retention</dt><dd>30 days (encrypted)</dd></div>
+        <div><dt>License</dt><dd>MIT OR Apache-2.0</dd></div>
+      </dl>
+      <a class="button sm" href="https://github.com/qpd-v/pasteroll" rel="noopener">Audit source on GitHub ↗</a>
+    </aside>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label="Pasteroll home"><img src="/assets/favicon-64.png" width="28" height="28" alt=""><span>pasteroll</span></a>
-      <p>A clipboard history for Windows and Linux. Open source under MIT or Apache-2.0.</p>
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="28" height="28" alt="">
+        <span>pasteroll</span>
+      </a>
+      <p>Local, encrypted clipboard history you scroll at the pointer. Single native Rust executable for Windows 10/11 and Linux.</p>
+      <p class="footer-tech">Release key ECDSA P-256: <code>4c78c3487cccaa16</code></p>
     </div>
     <div class="footer-links">
-      <div><h2>Use Pasteroll</h2><a href="/features/">Features</a><a href="/download/">Download</a><a href="/guide/">Guide</a></div>
-      <div><h2>Source</h2><a href="/changelog/">Release notes</a><a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub</a><a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report a bug</a></div>
-      <div><h2>Policies</h2><a href="/privacy/">Privacy</a><a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">Security</a><a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">License</a></div>
+      <div>
+        <h2>Product</h2>
+        <a href="/features/">Features &amp; workflows</a>
+        <a href="/download/">Downloads &amp; SHA-256</a>
+        <a href="/guide/">Install &amp; shortcut guide</a>
+        <a href="/guide/#agents">MCP agent brain</a>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <a href="/changelog/">Release changelog</a>
+        <a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report an issue ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/RELEASING.md" rel="noopener">Build &amp; release docs ↗</a>
+      </div>
+      <div>
+        <h2>Trust &amp; Legal</h2>
+        <a href="/privacy/">Privacy &amp; disk layout</a>
+        <a href="/privacy/#threat-model">Threat model</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">MIT / Apache-2.0</a>
+      </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll 0.1.0-beta.27 · MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>
 </footer>
+<div class="lightbox" id="media-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-bar">
+      <p class="lightbox-title" id="lightbox-caption">Preview</p>
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close preview">Esc · Close</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </div>
+</div>
 <script src="/script.js" defer></script>
 </body>
 </html>

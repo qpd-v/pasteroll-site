@@ -1,45 +1,204 @@
-<section class="page-hero download-hero"><div class="shell">
-  <h1>Pasteroll {{version}}, six packages for Windows and Linux</h1>
-  <p class="lede">Choose a Windows installer or portable ZIP (<code>0.1.0-beta.27</code>), a Linux X11 package (<code>0.1.0-beta.26</code>), or the experimental GNOME 46 Wayland build (<code>0.1.0-beta.26</code>). All six are in public beta.</p>
-  <div class="hero-links"><a class="text-link" href="{{release_url}}" rel="noopener">Release notes and testing status <span aria-hidden="true">↗</span></a><a class="text-link" href="{{checksums_url}}" rel="noopener">SHA256SUMS <span aria-hidden="true">↗</span></a></div>
-</div></section>
-
-<nav class="page-index shell" aria-label="Download sections"><a href="#windows">Windows</a><a href="#linux">Linux X11</a><a href="#gnome">GNOME 46</a><a href="#verify">SHA-256</a></nav>
-
-<section class="section download-section" id="windows"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">Windows 10 / 11 · 64-bit</p><h2>Windows: account install or portable data folder</h2></div><span class="tag stable">Current</span></div>
-  <p class="section-intro">Setup installs Pasteroll for your account by default and needs no administrator rights. The portable ZIP keeps its data in the adjacent <code>data</code> folder.</p>
-  <div class="package-grid">
-    <article class="package"><div><h3>Installer (.exe) for one account or all users</h3><p>Adds a Start menu shortcut, offers a desktop shortcut, and uses the standard Windows uninstaller. Installing for every user requires UAC.</p><p class="file">{{windows_setup_name}}</p></div><a class="button primary" href="{{windows_setup}}">Download installer</a></article>
-    <article class="package"><div><h3>Portable (.zip) keeps history in the data folder</h3><p>Extract the ZIP and run the program. The included <code>portable.txt</code> keeps history and settings beside it.</p><p class="file">{{windows_portable_name}}</p></div><a class="button quiet" href="{{windows_portable}}">Download portable ZIP</a></article>
+<section class="page-hero compact download-hero">
+  <div class="shell">
+    <p class="eyebrow">Public Beta Packages · Direct &amp; Mirrored</p>
+    <h1>Download Pasteroll</h1>
+    <p class="lede">Windows 10/11 is at <code>0.1.0-beta.27</code>; Linux X11 and experimental GNOME 46 Wayland packages are at <code>0.1.0-beta.26</code>. Every package includes its exact size and SHA-256 digest below.</p>
+    <div class="hero-links">
+      <a class="text-link" href="{{release_url}}" rel="noopener">GitHub release notes &amp; testing status <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{{checksums_url}}" rel="noopener">Raw SHA256SUMS file <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#verify">Jump to full checksum table <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
-  <div class="callout"><strong>Windows SmartScreen</strong><p>This beta is unsigned, so Windows may show a SmartScreen warning. Compare the SHA-256 value first. To continue, choose <b>More info</b>, then <b>Run anyway</b>. Clipboard and keyboard access can also make antivirus tools suspicious.</p></div>
-</div></section>
+</section>
 
-<section class="section download-section" id="linux"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">x86-64 · static archive or Debian package</p><h2>Linux X11 and XWayland</h2></div><span class="tag">X11 package</span></div>
-  <p class="section-intro">These packages need an X11 session or XWayland. The archive is a static build. The Debian package is for Debian, Ubuntu and compatible distributions.</p>
-  <div class="package-grid">
-    <article class="package"><div><h3>Static archive with install.sh for one user or all users</h3><p>Includes <code>install.sh</code> for a per-user or system installation. Runs on other x86-64 distributions with X11.</p><p class="file">{{linux_archive_name}}</p></div><a class="button primary" href="{{linux_archive}}">Download archive</a></article>
-    <article class="package"><div><h3>Debian / Ubuntu (.deb) keeps history after removal</h3><p>Installs through your package manager. History and settings remain when the package is removed.</p><p class="file">{{linux_deb_name}}</p></div><a class="button quiet" href="{{linux_deb}}">Download .deb</a></article>
+<div class="subnav-bar">
+  <nav class="page-index shell" aria-label="Download platforms">
+    <a href="#windows">Windows 10 / 11 (beta.27)</a>
+    <a href="#linux">Linux X11 (beta.26)</a>
+    <a href="#gnome">GNOME 46 Wayland (beta.26)</a>
+    <a href="#verify">Verify SHA-256</a>
+  </nav>
+</div>
+
+<section class="section">
+  <div class="shell">
+    <div class="platform-block" id="windows">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">Windows 10 / 11 · x86-64 · Version {{windows_setup_ver}}</p>
+          <h2>Windows installer and portable folder</h2>
+        </div>
+        <span class="tag stable">Current · {{windows_setup_ver}}</span>
+      </div>
+      <div class="package-grid">
+        <article class="package-card recommended">
+          <div>
+            <div class="package-top">
+              <h3>Setup Installer (.exe)</h3>
+              <span class="tag accent-tag">Recommended</span>
+            </div>
+            <p>Installs per-user in <code>%LOCALAPPDATA%\Programs\Pasteroll</code> by default (no administrator prompt), or system-wide with UAC. Supports signed in-app tray updates and clean Windows uninstall.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{windows_setup_name}}</span><span>{{windows_setup_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{windows_setup_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{windows_setup_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button primary" href="{{windows_setup}}">Download Windows Setup</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Portable Archive (.zip)</h3>
+              <span class="tag">Zero registry writes</span>
+            </div>
+            <p>Extract anywhere and run <code>pasteroll.exe</code>. The included <code>portable.txt</code> keeps encrypted history and settings inside the adjacent <code>data</code> folder (still DPAPI-bound to your Windows account).</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{windows_portable_name}}</span><span>{{windows_portable_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{windows_portable_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{windows_portable_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="{{windows_portable}}">Download Portable ZIP</a>
+          </div>
+        </article>
+      </div>
+      <div class="callout">
+        <strong>Windows SmartScreen note</strong>
+        <p>Beta installers are not Authenticode-signed yet, so SmartScreen may show "Windows protected your PC". Verify the SHA-256 hash first, then choose <strong>More info → Run anyway</strong>. Subsequent tray updates verify an offline ECDSA P-256 maintainer signature automatically.</p>
+      </div>
+    </div>
+
+    <div class="platform-block" id="linux">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">Linux x86-64 · X11 / Xorg · Version {{linux_archive_ver}}</p>
+          <h2>Linux X11 static archive and Debian package</h2>
+        </div>
+        <span class="tag">X11 · {{linux_archive_ver}}</span>
+      </div>
+      <div class="package-grid">
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Static Archive (.tar.gz)</h3>
+              <span class="tag">Any x86-64 distro</span>
+            </div>
+            <p>Static musl binary with <code>install.sh</code> for per-user (<code>~/.local/bin</code>) or system-wide installation. Optional runtime helpers: <code>tesseract-ocr</code> for OCR and <code>zenity</code> / <code>kdialog</code> for Save As dialogs.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{linux_archive_name}}</span><span>{{linux_archive_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{linux_archive_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{linux_archive_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button primary" href="{{linux_archive}}">Download Linux .tar.gz</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <div class="package-top">
+              <h3>Debian / Ubuntu (.deb)</h3>
+              <span class="tag">amd64</span>
+            </div>
+            <p>Installs via <code>sudo dpkg -i</code> with desktop entry and icon. Removing the package with <code>dpkg -r pasteroll</code> preserves your encrypted history in <code>~/.local/share/pasteroll</code>.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{linux_deb_name}}</span><span>{{linux_deb_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{linux_deb_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{linux_deb_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="{{linux_deb}}">Download .deb Package</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Check your session with <code>echo $XDG_SESSION_TYPE</code> (must be <code>x11</code>; select "Ubuntu on Xorg" / "GNOME on Xorg" at login if needed). <a href="/guide/#linux">Linux install instructions →</a></p>
+    </div>
+
+    <div class="platform-block" id="gnome">
+      <div class="platform-head">
+        <div>
+          <p class="eyebrow">GNOME 46 Only · Experimental Native Wayland · Version {{gnome_archive_ver}}</p>
+          <h2>GNOME 46 Wayland companion packages</h2>
+        </div>
+        <span class="tag warning">Experimental · {{gnome_archive_ver}}</span>
+      </div>
+      <div class="callout">
+        <strong>Requires GNOME 46 and matched protocol-4 Shell companion</strong>
+        <p>Other GNOME versions and other Wayland compositors are not supported. The GNOME <code>.deb</code> and X11 <code>.deb</code> are alternatives (not co-installable). Pointer activation uses an optional admin-enabled <code>uinput</code> helper (starts disabled); keyboard activation uses <kbd>Ctrl+Shift+Space</kbd>.</p>
+      </div>
+      <div class="package-grid">
+        <article class="package-card">
+          <div>
+            <h3>GNOME 46 Development Archive (.tar.gz)</h3>
+            <p>App, GNOME Shell extension (<code>pasteroll@pasteroll.com</code>), and optional host input helper scripts for manual setup.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{gnome_archive_name}}</span><span>{{gnome_archive_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{gnome_archive_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{gnome_archive_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="{{gnome_archive}}">Download GNOME Archive</a>
+          </div>
+        </article>
+
+        <article class="package-card">
+          <div>
+            <h3>GNOME 46 Development Package (.deb)</h3>
+            <p>Requires GNOME 46, glibc 2.34+, <code>libevdev2</code>, and systemd. Leaves <code>pasteroll-input.service</code> disabled until explicitly enabled.</p>
+            <div class="package-meta">
+              <div class="package-meta-row"><span>File: {{gnome_deb_name}}</span><span>{{gnome_deb_size}}</span></div>
+              <div class="package-meta-row"><span>SHA-256: {{gnome_deb_sha_short}}</span><button class="copy-inline" type="button" data-copy="{{gnome_deb_sha256}}">Copy SHA-256</button></div>
+            </div>
+          </div>
+          <div class="package-actions">
+            <a class="button" href="{{gnome_deb}}">Download GNOME .deb</a>
+          </div>
+        </article>
+      </div>
+    </div>
   </div>
-  <p class="section-note">If you are not sure which session is running, <code>echo $XDG_SESSION_TYPE</code> prints <code>x11</code> or <code>wayland</code>. <a href="/guide/#linux">Read the Linux install steps</a>.</p>
-</div></section>
+</section>
 
-<section class="section download-section" id="gnome"><div class="shell">
-  <div class="platform-head"><div><p class="eyebrow">GNOME 46 only · experimental</p><h2>GNOME 46 Wayland, with a companion and optional mouse helper</h2></div><span class="tag warning">Experimental</span></div>
-  <p class="section-intro">The package contains the app, a GNOME Shell companion, and an optional host input helper that an administrator must enable. Mouse activation needs the helper. Keyboard mode uses <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd>.</p>
-  <div class="callout warning"><strong>Both the app and the companion need protocol 4</strong><p>Other GNOME versions and Wayland compositors are not supported. Testing has not covered physical mouse-helper devices, login or lock screens, suspend, or mixed-DPI layouts. The GNOME <code>.deb</code> replaces the X11 package; they are alternatives.</p></div>
-  <div class="package-grid">
-    <article class="package"><div><h3>GNOME development archive for manual installation</h3><p>x86-64 app, companion and helper package for manual installation.</p><p class="file">{{gnome_archive_name}}</p></div><a class="button primary" href="{{gnome_archive}}">Download GNOME archive</a></article>
-    <article class="package"><div><h3>GNOME development .deb starts with the helper disabled</h3><p>amd64. Requires GNOME 46, glibc 2.34+, libevdev2 and systemd. The helper remains disabled after a fresh install.</p><p class="file">{{gnome_deb_name}}</p></div><a class="button quiet" href="{{gnome_deb}}">Download GNOME .deb</a></article>
+<section class="section alt" id="verify">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head-copy">
+        <p class="eyebrow">Cryptographic Verification</p>
+        <h2>SHA-256 checksums for all current release artifacts</h2>
+        <p>Compare your download against the table below or verify directly against <a href="{{checksums_url}}">SHA256SUMS</a>. Portable self-updates on Windows also verify the bare <code>windows-x64.exe</code> listed here.</p>
+      </div>
+    </div>
+
+    <div class="split-2">
+      <div class="code-block">
+        <span class="code-label">Windows PowerShell</span>
+        <button class="copy" type="button" data-copy="Get-FileHash .\{{windows_setup_name}} -Algorithm SHA256">Copy</button>
+        <pre><code>Get-FileHash .\{{windows_setup_name}} -Algorithm SHA256</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="code-label">Linux</span>
+        <button class="copy" type="button" data-copy="sha256sum -c SHA256SUMS --ignore-missing">Copy</button>
+        <pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre>
+      </div>
+    </div>
+
+    <div class="table-wrap note">
+      <table>
+        <thead>
+          <tr>
+            <th>Artifact Filename</th>
+            <th>Size</th>
+            <th>SHA-256 Digest</th>
+            <th class="act-cell">Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{RAW_CHECKSUMS_ROWS}}
+        </tbody>
+      </table>
+    </div>
   </div>
-  <p class="section-note">The <a href="https://github.com/qpd-v/pasteroll/blob/main/extensions/INPUT_HELPER.md">GNOME setup guide</a> covers extension and helper permissions.</p>
-</div></section>
-
-<section class="section verify-section" id="verify"><div class="shell verify-grid">
-  <div><h2>Check every download against SHA256SUMS</h2><p><a href="{{checksums_url}}">SHA256SUMS</a> lists all six installation packages, plus the bare Windows program used by portable updates. Compare each line with the hash of the file you downloaded.</p><p><a class="text-link" href="{{release_url}}" rel="noopener">Release notes and testing status <span aria-hidden="true">↗</span></a></p></div>
-  <div class="commands"><div class="code-block"><span class="code-label">PowerShell</span><button class="copy" type="button" data-copy="Get-FileHash .\{{windows_setup_name}} -Algorithm SHA256">Copy</button><pre><code>Get-FileHash .\{{windows_setup_name}} -Algorithm SHA256</code></pre></div><div class="code-block"><span class="code-label">Linux</span><button class="copy" type="button" data-copy="sha256sum -c SHA256SUMS --ignore-missing">Copy</button><pre><code>sha256sum -c SHA256SUMS --ignore-missing</code></pre></div></div>
-</div></section>
-
-<section class="section final-cta"><div class="shell cta-panel"><div><h2>Install steps for the file you downloaded</h2><p>The Guide covers the Windows installer and portable build, the Linux archive and Debian package, GNOME companion setup, updates and common problems.</p></div><div class="cta-actions"><a class="button primary" href="/guide/">Read the guide</a><a class="button quiet" href="/features/">Browse features</a></div></div></section>
+</section>

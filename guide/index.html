@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide — Pasteroll</title>
-<meta name="description" content="Install Pasteroll on Windows or Linux, set up the experimental GNOME 46 companion, find the keyboard shortcuts, update the app and fix common problems.">
-
+<title>User Guide &amp; Shortcuts — Pasteroll</title>
+<meta name="description" content="Install Pasteroll on Windows or Linux, filter keyboard and mouse shortcuts, configure rolls and multi-paste modes, connect MCP coding agents, and troubleshoot.">
 <meta name="theme-color" content="#1f1713">
 <link rel="canonical" href="https://pasteroll.com/guide/">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -13,8 +12,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pasteroll">
-<meta property="og:title" content="Guide — Pasteroll">
-<meta property="og:description" content="Install Pasteroll on Windows or Linux, set up the experimental GNOME 46 companion, find the keyboard shortcuts, update the app and fix common problems.">
+<meta property="og:title" content="User Guide &amp; Shortcuts — Pasteroll">
+<meta property="og:description" content="Install Pasteroll on Windows or Linux, filter keyboard and mouse shortcuts, configure rolls and multi-paste modes, connect MCP coding agents, and troubleshoot.">
 <meta property="og:url" content="https://pasteroll.com/guide/">
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,76 +23,286 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Pasteroll home">
-      <img src="/assets/favicon-64.png" width="30" height="30" alt="">
-      <span>pasteroll</span>
-    </a>
+    <div class="brand-cluster">
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="30" height="30" alt="">
+        <span>pasteroll</span>
+      </a>
+      <a class="ver-pill" href="/changelog/" title="Latest beta release">0.1.0-beta.27</a>
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav class="site-nav" id="site-menu" aria-label="Main navigation">
-      <a href="/features/">Features</a><a href="/guide/" aria-current="page">Guide</a><a href="/changelog/">Changelog</a><a class="nav-download" href="/download/">Download</a>
-      <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="nav-links"><a class="nav-link" href="/features/">Features</a><a class="nav-link" href="/guide/" aria-current="page">Guide</a><a class="nav-link" href="/privacy/">Privacy</a><a class="nav-link" href="/changelog/">Changelog</a></div>
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="nav-download" href="/download/">Download</a>
+      </div>
     </nav>
   </div>
 </header>
-<main id="main"><section class="page-hero compact"><div class="shell"><h1>From installer to the first paste from the carousel</h1><p class="lede">The four steps come first. Later sections cover each package, carousel and viewer keys, updates and failure checks.</p></div></section>
+<main id="main"><section class="page-hero compact">
+  <div class="shell">
+    <p class="eyebrow">Documentation &amp; Reference</p>
+    <h1>Install, shortcuts, CLI, and troubleshooting</h1>
+    <p class="lede">Everything needed to install Pasteroll on Windows or Linux, filter keyboard and pointer bindings, configure multi-paste and MCP agents, and recover or transfer encrypted history.</p>
+  </div>
+</section>
 
 <div class="shell guide-layout">
-  <aside class="guide-toc" aria-label="Guide contents"><p class="toc-title">Contents</p><a href="#getting-started">Package, copy, carousel, paste</a><a href="#windows">Windows Setup and portable folder</a><a href="#linux">X11 archive and .deb</a><a href="#gnome">GNOME 46</a><a href="#shortcuts">Carousel and viewer keys</a><a href="#keeping">Favorites, rolls and pinning</a><a href="#multi-paste">Multi-paste</a><a href="#images">Image editor and OCR</a><a href="#agents">MCP brain</a><a href="#updates">Updates by platform</a><a href="#troubleshooting">Failure checks</a><a href="#faq">FAQ</a></aside>
+  <aside class="guide-toc" aria-label="Guide contents">
+    <p class="toc-title">On this page</p>
+    <a href="#getting-started">1. Quick start</a>
+    <a href="#shortcuts">2. Shortcut finder</a>
+    <a href="#windows">3. Windows install &amp; updates</a>
+    <a href="#linux">4. Linux X11 install</a>
+    <a href="#gnome">5. GNOME 46 Wayland</a>
+    <a href="#keeping">6. Favorites, rolls &amp; pin-open</a>
+    <a href="#multi-paste">7. Multi-paste &amp; batches</a>
+    <a href="#images">8. Image editor &amp; OCR</a>
+    <a href="#agents">9. MCP agent brain</a>
+    <a href="#cli">10. CLI &amp; key recovery</a>
+    <a href="#troubleshooting">11. Troubleshooting</a>
+    <a href="#faq">12. FAQ</a>
+  </aside>
+
   <div class="guide-content">
-    <section id="getting-started"><h2>Package, copy, carousel, paste</h2><ol class="steps-list"><li><strong>Install Pasteroll.</strong> Use Setup on Windows, the archive or <code>.deb</code> on Linux X11, or the GNOME development package on GNOME 46.</li><li><strong>Copy something.</strong> Pasteroll records text, file lists and pictures unless recording is paused or the source app is excluded.</li><li><strong>Open the carousel.</strong> Hold <kbd>Ctrl</kbd><kbd>Shift</kbd> and middle-click. On GNOME Wayland, use the setup in <a href="#gnome">GNOME 46</a>.</li><li><strong>Paste.</strong> Scroll to a clip and click where it should go, or press <kbd>Enter</kbd> for the window you came from.</li></ol><p>If nothing appears, check that recording is on in the tray or panel menu and that the target window is not excluded.</p></section>
+    <section id="getting-started">
+      <h2>1. From installer to your first paste</h2>
+      <ol class="steps-list">
+        <li><strong>Install &amp; start Pasteroll.</strong> Run <code>pasteroll-0.1.0-beta.27-windows-x64-setup.exe</code> on Windows, or <code>./install.sh</code> / <code>dpkg -i</code> on Linux X11.</li>
+        <li><strong>Copy normally.</strong> Text, file lists, and screenshots up to 68 MP / 64 MB are encrypted into local history automatically (password-manager copies are skipped).</li>
+        <li><strong>Open at the pointer.</strong> Hold <kbd>Ctrl</kbd>+<kbd>Shift</kbd> and middle-click anywhere (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd> in GNOME keyboard mode).</li>
+        <li><strong>Scroll, select, paste.</strong> Roll the wheel or type to search, optionally drag across part of a text preview, and click your destination or press <kbd>Enter</kbd>.</li>
+      </ol>
+    </section>
 
-    <section id="windows"><h2>Windows Setup and the portable folder</h2><p>Run <code>pasteroll-0.1.0-beta.27-windows-x64-setup.exe</code>. <b>Only for me</b> is the default and needs no administrator rights; <b>For all users</b> uses UAC. The Start menu shortcut is on by default. Desktop shortcut and start at sign-in are off.</p><p>To use the portable build, extract <code>pasteroll-0.1.0-beta.27-windows-x64-portable.zip</code> and run <code>pasteroll.exe</code>. The included <code>portable.txt</code> keeps data in the adjacent <code>data</code> folder.</p><h3>Updating from the tray or a new Setup</h3><p>From beta.9, the tray menu can offer <b>Download and install</b> when Check for updates is on. The update window shows what changed, downloads only after you confirm, verifies the signed manifest and checksum, installs and restarts. You can also quit Pasteroll and run the new Setup, or replace the files in a portable folder while leaving <code>data</code> alone.</p><h3>What Windows keeps unless you say otherwise</h3><p>Use <b>Settings &gt; Apps &gt; Pasteroll</b>. The interactive uninstall asks whether to delete history and settings; the default is to keep them.</p><div class="callout"><strong>SmartScreen</strong><p>The beta is unsigned. Compare the SHA-256 value, then choose <b>More info</b>, <b>Run anyway</b>.</p></div></section>
+    <section id="shortcuts">
+      <h2>2. Interactive keyboard &amp; mouse reference</h2>
+      <p>Filter by context or type any action (such as <code>ocr</code>, <code>batch</code>, <code>roll</code>, <code>save</code>, or <code>zoom</code>).</p>
 
-    <section id="linux"><h2>The X11 archive and .deb need X11 or XWayland</h2><p>Check the session before installing. Run <code>echo $XDG_SESSION_TYPE</code>; it should print <code>x11</code>. Ubuntu and Fedora often log in to Wayland by default, so choose an Xorg session from the login screen if needed.</p><h3>One user or all users with the archive</h3><div class="code-block"><button class="copy" type="button" data-copy="tar xzf pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz
+      <div class="filter-bar" role="region" aria-label="Filter shortcuts">
+        <div class="filter-pills" role="group" aria-label="Shortcut context">
+          <button class="pill is-active" type="button" data-sc-cat="all">All</button>
+          <button class="pill" type="button" data-sc-cat="carousel">Carousel</button>
+          <button class="pill" type="button" data-sc-cat="multi">Multi-paste</button>
+          <button class="pill" type="button" data-sc-cat="viewer">Viewer</button>
+          <button class="pill" type="button" data-sc-cat="editor">Image Editor</button>
+          <button class="pill" type="button" data-sc-cat="rolls">Rolls</button>
+        </div>
+        <label class="search-field">
+          <span class="sr-only">Search shortcuts</span>
+          <input type="search" placeholder="Filter shortcuts (e.g. save, batch, zoom, pin)…" data-sc-search autocomplete="off">
+        </label>
+      </div>
+
+      <div class="table-wrap note">
+        <table>
+          <thead><tr><th>Context</th><th>Input</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr data-sc-row="carousel"><td class="mono-cell">Global</td><td><kbd>Ctrl</kbd><kbd>Shift</kbd> + Middle-click</td><td>Open the carousel at the mouse pointer</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td>Wheel / <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through newer and older clips</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td>Type text</td><td>Search clip text, file names, and local OCR text</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Tab</kbd></td><td>Cycle media filters (Text, Image, Document, Favorites…)</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Enter</kbd> / Click target / Double-click header</td><td>Paste into destination window</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td>Double-click / Drag in preview</td><td>Select part of a text clip (hold &amp; drag extends by words)</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Ctrl</kbd><kbd>F</kbd></td><td>Favorite or unfavorite the shown clip (adds tile above list)</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Ctrl</kbd><kbd>K</kbd></td><td>Pin carousel open on top of other windows (Windows)</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel / Viewer</td><td><kbd>Ctrl</kbd><kbd>S</kbd></td><td>Save shown clip as <code>.txt</code>, path list, or <code>.png</code> (configurable)</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Delete</kbd> / <kbd>Ctrl</kbd><kbd>Z</kbd></td><td>Move clip to 30-day recycle bin / restore</td></tr>
+            <tr data-sc-row="carousel"><td class="mono-cell">Carousel</td><td><kbd>Shift</kbd><kbd>Delete</kbd></td><td>Delete permanently (prompts for confirmation)</td></tr>
+            <tr data-sc-row="rolls"><td class="mono-cell">Rolls</td><td><kbd>Ctrl</kbd><kbd>←</kbd> / <kbd>Ctrl</kbd><kbd>→</kbd> or Tilt-wheel</td><td>Roll horizontally between Main, LEFT, RIGHT, and custom rolls</td></tr>
+            <tr data-sc-row="multi"><td class="mono-cell">Multi-paste</td><td><kbd>Ctrl</kbd>+Click inactive clip</td><td>Start Multi-paste with active and clicked clips selected</td></tr>
+            <tr data-sc-row="multi"><td class="mono-cell">Multi-paste</td><td><kbd>Ctrl</kbd><kbd>M</kbd></td><td>Toggle Multi-paste mode from keyboard (<kbd>Space</kbd> / <kbd>Shift+↑↓</kbd> / <kbd>Ctrl+A</kbd>)</td></tr>
+            <tr data-sc-row="multi"><td class="mono-cell">Multi-paste</td><td><kbd>Ctrl</kbd><kbd>E</kbd> or <kbd>Ctrl</kbd>+Click target</td><td>Open batch options (Chat / Inline / Files / Paths, separators, order)</td></tr>
+            <tr data-sc-row="multi"><td class="mono-cell">Multi-paste</td><td>Right-click → Replay / Edit last batch</td><td>Re-send previous batch or reorder/replace clips before pasting</td></tr>
+            <tr data-sc-row="viewer"><td class="mono-cell">Viewer</td><td><kbd>Ctrl</kbd><kbd>E</kbd> (from carousel)</td><td>Open expanded viewer for long text or high-res images</td></tr>
+            <tr data-sc-row="viewer"><td class="mono-cell">Viewer</td><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Step previous / next clip without losing carousel position</td></tr>
+            <tr data-sc-row="viewer"><td class="mono-cell">Viewer</td><td><kbd>Ctrl</kbd><kbd>F</kbd>, <kbd>F3</kbd></td><td>Find in text clip; jump to next match</td></tr>
+            <tr data-sc-row="viewer"><td class="mono-cell">Viewer</td><td><kbd>Ctrl</kbd>+Wheel, <kbd>+</kbd> <kbd>-</kbd>, <kbd>0</kbd>, <kbd>1</kbd></td><td>Zoom image, fit to window (<kbd>0</kbd>), or 1:1 actual pixels (<kbd>1</kbd>)</td></tr>
+            <tr data-sc-row="viewer"><td class="mono-cell">Viewer</td><td><kbd>Ctrl</kbd><kbd>I</kbd> / <kbd>F11</kbd> / <kbd>Esc</kbd></td><td>Clip info / Fullscreen / Exit fullscreen or close viewer</td></tr>
+            <tr data-sc-row="editor"><td class="mono-cell">Image Editor</td><td><kbd>Ctrl</kbd>+Click active image (or destination)</td><td>Open Advanced Image Paste (or tabbed batch editor for multiple images)</td></tr>
+            <tr data-sc-row="editor"><td class="mono-cell">Image Editor</td><td>Wheel / <kbd>Ctrl</kbd>+Wheel / <kbd>Alt</kbd>+Drag</td><td>Zoom preview / pointer-centered zoom / pan while cropping or drawing</td></tr>
+            <tr data-sc-row="editor"><td class="mono-cell">Image Editor</td><td><kbd>PageUp</kbd> / <kbd>PageDown</kbd></td><td>Switch image tabs during batch editing</td></tr>
+            <tr data-sc-row="editor"><td class="mono-cell">Image Editor</td><td><kbd>Ctrl</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Y</kbd></td><td>Undo / redo drawing and editing steps</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state" data-sc-empty hidden>No shortcuts match that filter.</p>
+    </section>
+
+    <section id="windows">
+      <h2>3. Windows Setup, Portable mode &amp; signed updates</h2>
+      <p>Run <code>pasteroll-0.1.0-beta.27-windows-x64-setup.exe</code>. <strong>Only for me</strong> is the default and installs under <code>%LOCALAPPDATA%\Programs\Pasteroll</code> without elevation; <strong>For all users</strong> requests UAC for Program Files. Start menu shortcut defaults on; desktop shortcut and start-at-sign-in default off.</p>
+      <div class="code-block">
+        <span class="code-label">Unattended / Silent Setup flags</span>
+        <button class="copy" type="button" data-copy=".\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART">Copy</button>
+        <pre><code>.\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /CURRENTUSER /NORESTART
+.\pasteroll-0.1.0-beta.27-windows-x64-setup.exe /VERYSILENT /ALLUSERS /NORESTART</code></pre>
+      </div>
+      <p><strong>Portable mode:</strong> extract <code>pasteroll-0.1.0-beta.27-windows-x64-portable.zip</code> and run <code>pasteroll.exe</code>. Its empty <code>portable.txt</code> keeps all data in <code>.\data</code>.</p>
+      <p><strong>In-app updates:</strong> enable <em>Check for updates</em> in Settings or right-click the tray icon → <em>Check for updates</em>. Clicking <em>Download and install</em> verifies the ECDSA P-256 signature on <code>update-manifest.txt</code> and the file's SHA-256 hash before upgrading in place.</p>
+    </section>
+
+    <section id="linux">
+      <h2>4. Linux X11 archive &amp; Debian package</h2>
+      <p>Verify an X11 session first (<code>echo $XDG_SESSION_TYPE</code> should print <code>x11</code>).</p>
+      <div class="code-block">
+        <span class="code-label">Static archive per-user install</span>
+        <button class="copy" type="button" data-copy="tar xzf pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz
 cd pasteroll-0.1.0-beta.26-linux-x86_64
 ./install.sh
-pasteroll run">Copy</button><pre><code>tar xzf pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz
+pasteroll run">Copy</button>
+        <pre><code>tar xzf pasteroll-0.1.0-beta.26-linux-x86_64.tar.gz
 cd pasteroll-0.1.0-beta.26-linux-x86_64
-./install.sh
-pasteroll run</code></pre></div><p>The installer copies to <code>~/.local/bin</code>, adds a menu entry and icon, and keeps existing settings. For all users, run <code>sudo ./install.sh --system</code>.</p><h3>A .deb installs with dpkg</h3><div class="code-block"><button class="copy" type="button" data-copy="sudo dpkg -i pasteroll_0.1.0-beta.26_amd64.deb">Copy</button><pre><code>sudo dpkg -i pasteroll_0.1.0-beta.26_amd64.deb</code></pre></div><h3>What the Linux uninstall leaves in place</h3><p>Archive: <code>./install.sh --uninstall</code> or <code>sudo ./install.sh --system --uninstall</code>. Debian package: <code>sudo dpkg -r pasteroll</code>. These keep history and settings. Remove a portable folder after quitting the app.</p><p>Optional: Tesseract enables Extract text, and Zenity or KDialog provides save dialogs. Without a dialog, images save to the Desktop.</p></section>
+./install.sh              # or: sudo ./install.sh --system
+pasteroll run</code></pre>
+      </div>
+      <div class="code-block">
+        <span class="code-label">Debian / Ubuntu .deb install</span>
+        <button class="copy" type="button" data-copy="sudo dpkg -i pasteroll_0.1.0-beta.26_amd64.deb">Copy</button>
+        <pre><code>sudo dpkg -i pasteroll_0.1.0-beta.26_amd64.deb</code></pre>
+      </div>
+      <p>Uninstall with <code>./install.sh --uninstall</code> or <code>sudo dpkg -r pasteroll</code>; history and keys in <code>~/.local/share/pasteroll</code> are preserved.</p>
+    </section>
 
-    <section id="gnome"><h2>GNOME 46 Wayland needs a companion and protocol 4</h2><div class="callout warning"><strong>GNOME 46 only</strong><p>Other GNOME versions and Wayland compositors are not supported. The app and companion must use protocol 4, and the GNOME <code>.deb</code> replaces the X11 package rather than installing beside it.</p></div><ol class="steps-list"><li>Install the GNOME development archive or <code>.deb</code> from <a href="/download/#gnome">Download</a>.</li><li>For an archive, run <code>./install-gnome-companion.sh</code>. Log out and back in, then enable <code>pasteroll@pasteroll.com</code>.</li><li>For mouse activation, enable the optional host helper with <code>sudo ./install-input-helper.sh --enable</code> or <code>sudo systemctl enable --now pasteroll-input.service</code> for the Debian package.</li><li>Start with <code>pasteroll run --backend gnome</code>. For keyboard-only activation, add <code>--wayland-keyboard</code> and use <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd>.</li></ol><p>The helper needs systemd, logind and uinput and supports relative mice with a middle button. Testing has not covered physical helper devices, login or lock screens, suspend, or mixed-DPI layouts. Follow the <a href="https://github.com/qpd-v/pasteroll/blob/main/extensions/INPUT_HELPER.md">full GNOME setup guide</a>.</p></section>
+    <section id="gnome">
+      <h2>5. GNOME 46 Wayland (experimental)</h2>
+      <p>Requires GNOME 46 specifically and protocol-4 parity between app and extension (<code>pasteroll@pasteroll.com</code>). Install the GNOME archive or <code>.deb</code> (replaces the X11 <code>.deb</code>), enable the extension after re-login, and optionally enable <code>pasteroll-input.service</code> for middle-click pointer activation—or pass <code>pasteroll run --backend gnome --wayland-keyboard</code> to open with <kbd>Ctrl+Shift+Space</kbd>. See <a href="https://github.com/qpd-v/pasteroll/blob/main/extensions/INPUT_HELPER.md" rel="noopener">INPUT_HELPER.md ↗</a>.</p>
+    </section>
 
-    <section id="shortcuts"><h2>Keys in the carousel and the viewer</h2><div class="table-wrap"><table><thead><tr><th>Where</th><th>Keys</th><th>Action</th></tr></thead><tbody><tr><td>Anywhere</td><td><kbd>Ctrl</kbd><kbd>Shift</kbd> + middle-click</td><td>Open the carousel at the pointer</td></tr><tr><td>Carousel</td><td>Wheel, <kbd>↑</kbd><kbd>↓</kbd></td><td>Move through clips</td></tr><tr><td>Carousel</td><td>Type</td><td>Search text and file names</td></tr><tr><td>Carousel</td><td><kbd>Tab</kbd></td><td>Choose a filter</td></tr><tr><td>Carousel</td><td><kbd>Enter</kbd></td><td>Paste into the window you came from</td></tr><tr><td>Carousel</td><td><kbd>Ctrl</kbd><kbd>F</kbd></td><td>Favorite the shown clip</td></tr><tr><td>Carousel</td><td><kbd>Ctrl</kbd><kbd>K</kbd></td><td>Pin the carousel open or close it</td></tr><tr><td>Carousel</td><td><kbd>Ctrl</kbd><kbd>E</kbd></td><td>Open the expanded viewer</td></tr><tr><td>Carousel</td><td><kbd>Ctrl</kbd><kbd>M</kbd></td><td>Turn multi-paste on or off</td></tr><tr><td>Carousel</td><td><kbd>Delete</kbd> / <kbd>Ctrl</kbd><kbd>Z</kbd></td><td>Recycle a clip / restore one</td></tr><tr><td>Carousel</td><td><kbd>Shift</kbd><kbd>Delete</kbd></td><td>Delete permanently, after confirmation</td></tr><tr><td>Viewer</td><td><kbd>Ctrl</kbd><kbd>F</kbd>, <kbd>F3</kbd></td><td>Find text; next match</td></tr><tr><td>Viewer</td><td><kbd>F11</kbd></td><td>Fullscreen</td></tr><tr><td>Viewer</td><td><kbd>Esc</kbd></td><td>Return to the carousel</td></tr><tr><td>Carousel / viewer</td><td><kbd>Ctrl</kbd><kbd>S</kbd></td><td>Save the shown clip as TXT or PNG; configurable in Settings</td></tr><tr><td>Carousel</td><td>Double-click header or blank content space</td><td>Paste into the current destination</td></tr><tr><td>Carousel text</td><td>Double-click and drag</td><td>Extend selection by words</td></tr></tbody></table></div><p class="note">Ctrl+F means Favorite in the carousel and Find in the viewer. Delete only acts on a clip while the search box is empty.</p></section>
+    <section id="keeping">
+      <h2>6. Favorites, rolls, pin-open &amp; No Bloat</h2>
+      <p><strong>Favorites (<kbd>Ctrl+F</kbd>)</strong> and clips moved into <strong>custom rolls</strong> are exempt from count, size, and age eviction. Right-click a clip → <em>Move to roll</em> to place it in <code>LEFT</code>, <code>RIGHT</code>, or a new named roll. Settings can also enable automatic <code>Most used</code> and <code>Images</code> rolls.</p>
+      <p><strong>Pin open (<kbd>Ctrl+K</kbd>):</strong> floats the carousel on top while returning focus to your working window; use the bar's Paste button or favorite tiles to paste. <strong>No Bloat:</strong> hides the clip list and card buttons while keeping all keyboard controls active.</p>
+    </section>
 
-    <section id="keeping"><h2>Favorites beyond history limits and a carousel kept open</h2><p><b>Favorites</b> are never removed by history limits. Favorite clips also appear as tiles above the list; right-click a tile to paste, unfavorite, or give it a color. The colors live in <code>pin-colors.txt</code> in the data folder.</p><p><b>Rolls</b> are separate collections. Main is the full history and new copies always land there. LEFT and RIGHT are built in on either side; right-click a clip and choose <b>Move to roll</b>, or create a roll from the menu. Settings can hide built-in rolls, add Most used and Images, reorder rolls, and set the rolling keys or tilt-wheel actions.</p><p><b>Keep the carousel open</b> with <kbd>Ctrl</kbd><kbd>K</kbd>. It stays above other windows while the keyboard and wheel return to the window you are using. The Paste button and favorite tiles paste into the window in front. Mouse multi-paste works while it is pinned.</p><p><b>No Bloat</b> shows only the current clip. The search bar and controls appear when you use them; keyboard features remain available. Switch the look from the tray menu or Settings.</p></section>
+    <section id="multi-paste">
+      <h2>7. Multi-paste, Chat composers &amp; Batch replay</h2>
+      <p>Select text, file lists, and images together. Clicking a chat composer (ChatGPT/Codex desktop, or browsers configured to Chat mode in <code>paste_modes.txt</code>) sends text first and attachments second; in Google Antigravity on Windows, images are pasted one by one after the text. Every multi-paste is stored as an encrypted <strong>Batch</strong> clip so you can click it later—or use <em>Replay last batch</em> / <em>Edit last batch…</em> from the right-click menu.</p>
+    </section>
 
-    <section id="multi-paste"><h2>Multi-paste for images, text and file clips</h2><ol class="steps-list"><li>Ctrl+click an inactive clip to enter Multi-paste with it and the active clip selected. Text, file and image clips can be selected together. Clicking the Multi-paste button or pressing <kbd>Ctrl</kbd><kbd>M</kbd> starts with no clips selected. Plain clicks choose images too; Shift-click chooses a range. Only selected clips are highlighted.</li><li>Press <kbd>Enter</kbd> or click the destination. In a chat composer, a mixed selection pastes its text first and then the images and files as attachments, without a menu. Image-only batches offer separate PNG attachments and inline HTML; text/file batches are joined.</li><li>Press <kbd>Ctrl</kbd><kbd>E</kbd> for optional paste controls. If an attachment is not accepted, a retry entry stays available for 60 seconds. Image batches have Attachments / Inline images and ordering. Text/file batches have separators, list styles and ordering.</li></ol><p>Ctrl+C copies the selected batch without pasting. Image batches support up to 32 images and 24 MB. Select images separately from text and file clips. Windows and X11 offer both image representations, prioritizing your choice; GNOME Wayland offers the selected one. The receiving app decides what it accepts. Live ChatGPT and document-editor compatibility remains for manual checking.</p><p>Each Multi-paste also enters history as a <b>Batch</b> entry with thumbnails and its text. Select a batch and click the destination to paste its text and images together. Right-click any clip and choose <b>Replay last batch</b> to send the previous batch to the current destination, or <b>Edit last batch</b> to reorder clips, remove one, or replace a text clip with newer text. In Google Antigravity on Windows, Pasteroll pastes the text first and then each image separately. A saved batch keeps its images in encrypted history, so it still works after the original clips expire. File attachments use the original files on disk. Batches saved by earlier preview builds paste the thumbnails they stored. Image attachments use private temporary PNG files; see <a href="/privacy/#image-transfers">image transfer privacy</a>.</p></section>
+    <section id="images">
+      <h2>8. Advanced Image Paste &amp; local OCR</h2>
+      <p>Windows <code>0.1.0-beta.27</code> supports clipboard screenshots up to <strong>68 megapixels</strong> and defaults new installs to <strong>64 MB per clip / 1 GB total</strong>. If you upgraded from an earlier release with an existing <code>config.toml</code> still set to 16 MB, raise it in Settings or via CLI (below). Background Image OCR can be toggled off, run on demand over older images, or cleared in Settings.</p>
+    </section>
 
-    <section id="images"><h2>Advanced Image Paste and local OCR</h2><p>With Multi-paste off and no clips selected, Ctrl+click the current image clip to open Advanced Image Paste. Ctrl+click an inactive image with several images selected to open the tabbed batch editor, or choose an image and hold <kbd>Ctrl</kbd> while clicking the desktop or a window. The editor opens with a live preview. A plain click saves the picture on the desktop or pastes it into the target immediately.</p><ul class="checks"><li>Outline, crop, resize, rotate, flip, round corners, add a drop shadow or padding, and remove or fill the background.</li><li>Draw with a pen, soft brush, circle, arrow or text; undo and redo cover the marks.</li><li>Save a fresh PNG, JPG, WebP or BMP with quality, a name and a folder. The original clip is unchanged.</li></ul><p>Use the mouse wheel over the image, or the zoom-out, zoom-in, Fit and Actual size icons, to zoom. The current percentage is a separate read-only display. Batch tabs switch with Page Up/Down or a click; Paste Paths saves every edited image and pastes the paths. Drag the normal preview to pan; Alt+drag pans while cropping or drawing. The wheel scrolls settings when over the panel. Zooming changes the view, not exported dimensions.</p><p>Extract text uses local OCR. On Linux it requires Tesseract; on Windows it uses the built-in recognizer. OCR accuracy varies, especially with small text in screenshots.</p><p><b>Image OCR</b> reads each new image copy in the background and stores the recognized text with the clip. Typing in the carousel search then also matches words inside pictures, and the viewer menu has a Recognized text action. In Settings you can turn Image OCR off, choose Scan existing images (with Cancel scan), or Clear recognized text. Older images are never scanned unless you start a scan.</p></section>
-
-    <section id="agents"><h2>The MCP brain reads only the rolls you share</h2><p>The agent brain is a local read-only MCP server, off by default. It reads only the rolls you share and sends them to the harness that started it. Pasteroll opens no port and sends nothing itself.</p><div class="code-block"><button class="copy" type="button" data-copy="pasteroll brain on
+    <section id="agents">
+      <h2>9. MCP agent brain</h2>
+      <div class="code-block">
+        <span class="code-label">Enable MCP and print client configs</span>
+        <button class="copy" type="button" data-copy="pasteroll brain on
 pasteroll brain add Work
-pasteroll mcp-config">Copy</button><pre><code>pasteroll brain on
+pasteroll mcp-config">Copy</button>
+        <pre><code>pasteroll brain on
 pasteroll brain add Work
-pasteroll mcp-config</code></pre></div><p><code>mcp-config</code> prints the exact entries for Claude Code, Codex and OpenCode. The server exposes four tools: <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code> and <code>brain_get</code>. It has no tool that writes, copies, pastes or deletes.</p><div class="callout"><strong>What a harness can receive</strong><p>A harness that reads a clip may send it to its model provider, as if you had pasted it into the chat. Share only a roll you are comfortable giving to that provider. Images are off unless enabled. See <a href="/privacy/#agents">MCP privacy</a>.</p></div></section>
+pasteroll mcp-config</code></pre>
+      </div>
+      <p>Tune per-call limits (<code>max_clips</code>, <code>max_clip_chars</code>, <code>include_images</code>, <code>max_image_kb</code>) under <code>[brain]</code> in <code>config.toml</code>.</p>
+    </section>
 
-    <section id="updates"><h2>Windows update paths and manual Linux updates</h2><p>Windows can update from the tray menu through a signed update window. Linux packages update by hand: download the new archive or <code>.deb</code>, quit the running app, and install it. Your history, key and settings stay in the data folder.</p><p>The optional update check is Windows-only, off until you enable it, and reads a short signed note from GitHub. Linux packages do not contact an update service.</p></section>
+    <section id="cli">
+      <h2>10. Command-line management &amp; key recovery</h2>
+      <p>Export a passphrase-protected Argon2id recovery key so an OS reinstall or account reset never locks out your encrypted SQLite history:</p>
+      <div class="code-block">
+        <span class="code-label">Useful CLI commands</span>
+        <button class="copy" type="button" data-copy="pasteroll config show
+pasteroll config set max_clip_mb 64
+pasteroll config set max_total_mb 1024
+pasteroll key-export --out recovery.key">Copy</button>
+        <pre><code>pasteroll config show                      # inspect active limits &amp; storage usage
+pasteroll config set max_clip_mb 64        # allow up to 64 MB screenshots per clip
+pasteroll config set max_total_mb 1024     # 1 GB total unpinned history budget
+pasteroll exclude KeePassXC.exe            # ignore copies from an executable
+pasteroll key-export --out recovery.key    # Argon2id (64 MiB) encrypted key backup
+pasteroll key-import --in recovery.key     # restore key on another machine/account</code></pre>
+      </div>
+    </section>
 
-    <section id="troubleshooting"><h2>When the carousel, paste or history goes wrong</h2><div class="trouble-grid"><article><h3>The carousel does not appear</h3><p>Check that Pasteroll is running, recording is not paused, and another program is not already using Ctrl+Shift+middle-click. On GNOME, confirm the companion is enabled and the backend is <code>gnome</code>.</p></article><article><h3>The clip lands in the window that was active</h3><p>Pasteroll pastes into the window that was active when the carousel opened. Click the destination once, then reopen the carousel. A terminal may need Ctrl+Shift+V or Shift+Insert; use <code>paste_keys.txt</code> for other apps.</p></article><article><h3>A copied clip does not show up</h3><p>Check the current filter and search text, the recording pause state, the per-clip size limit in Settings (up to 64 MB, and 68 megapixels for screenshots on Windows), and the app exclusion list. Deleted clips remain in the recycle bin for 30 days unless removed permanently.</p></article><article><h3>A blank or tiny window on Linux</h3><p>Confirm you are on X11 for the standard package. GNOME Wayland requires GNOME 46 and the matching companion. For mixed-scaling problems, include your desktop, version and monitor layout in a GitHub issue.</p></article><article><h3>Extract text does not appear</h3><p>Install Tesseract on Linux. Windows uses the built-in recognizer. Try a tighter selection around the text; OCR does not send the image anywhere.</p></article><article><h3>Mouse activation fails on GNOME 46</h3><p>Check that the helper service is enabled, the mouse has a middle button, and no other remapper owns the device. Then test keyboard mode with <code>--wayland-keyboard</code> to isolate the input path.</p></article></div></section>
+    <section id="troubleshooting">
+      <h2>11. Troubleshooting</h2>
+      <div class="trouble-grid">
+        <article>
+          <h3>Large 4K or full-page screenshot wasn't recorded</h3>
+          <p>Update Windows to <code>0.1.0-beta.27+</code> (68 MP ceiling) and check <code>pasteroll config show</code>: older saved configs may still have <code>max_clip_mb = 16</code>. Set it to <code>64</code> and restart Pasteroll.</p>
+        </article>
+        <article>
+          <h3>Carousel does not open on gesture</h3>
+          <p>Confirm Pasteroll is running in the tray, recording isn't paused, and no mouse utility swallows middle-click. Note that input injected synthetically by other tools is ignored by design.</p>
+        </article>
+        <article>
+          <h3>Paste lands in the wrong window or terminal</h3>
+          <p>Pasteroll targets the window active when summoned. Terminals may require <kbd>Ctrl+Shift+V</kbd> (configure custom per-app keys in <code>paste_keys.txt</code>); elevated Admin windows block non-admin paste on Windows.</p>
+        </article>
+        <article>
+          <h3>Extract text / OCR is missing</h3>
+          <p>On Windows, ensure an OCR-capable language pack is installed under Windows Language settings. On Linux, install <code>tesseract-ocr</code> and language data.</p>
+        </article>
+      </div>
+    </section>
 
-    <section id="faq"><h2>Cost, data folders and platform limits</h2><div class="faq"><details><summary>Is Pasteroll free?</summary><p>Yes. The source is dual-licensed under MIT or Apache-2.0; choose either.</p></details><details><summary>Does Pasteroll send my clipboard anywhere?</summary><p>No. History is local and encrypted. The optional Windows update check contacts GitHub after you opt in. The optional MCP server shares selected rolls with a harness you start; that harness may send the content to its model provider.</p></details><details><summary>Are password-manager copies recorded?</summary><p>Copies that password managers mark as sensitive are skipped, and you can exclude programs by name. A clipboard history is still sensitive; keep disk encryption on and set limits you are comfortable with.</p></details><details><summary>Which Linux download fits my session?</summary><p>Use the X11 archive or <code>.deb</code> for an X11 session. Use GNOME 46 development packages only for the experimental native Wayland backend. The two Debian packages are alternatives.</p></details><details><summary>Where does Pasteroll store data?</summary><p>Windows: <code>%LOCALAPPDATA%\Pasteroll</code>. Linux: <code>~/.local/share/pasteroll</code>. A <code>portable.txt</code> beside the program uses an adjacent <code>data</code> folder. History and settings survive normal upgrades and uninstalls unless you choose to delete them.</p></details><details><summary>Is there a macOS build?</summary><p>No. The download page lists the Windows, Linux X11 and GNOME 46 packages.</p></details></div></section>
+    <section id="faq">
+      <h2>12. Frequently asked questions</h2>
+      <div class="faq">
+        <details><summary>Is Pasteroll free and open source?</summary><p>Yes. Dual-licensed under MIT or Apache-2.0 at your option, with zero paid tiers or accounts.</p></details>
+        <details><summary>Where are history and settings stored on disk?</summary><p>Windows: <code>%LOCALAPPDATA%\Pasteroll</code>. Linux: <code>~/.local/share/pasteroll</code>. Portable copies with <code>portable.txt</code> use <code>.\data</code> beside the executable.</p></details>
+        <details><summary>Does upgrading or uninstalling delete my clipboard history?</summary><p>No. Upgrades keep all history, keys, rolls, and presets. Interactive Windows uninstall asks before deleting data (default No); silent uninstalls and <code>dpkg -r</code> always keep data.</p></details>
+        <details><summary>Are password-manager copies recorded?</summary><p>Copies marked sensitive via Windows clipboard history exclusion formats or X11 <code>x-kde-passwordManagerHint</code> are skipped automatically, and you can exclude apps by name.</p></details>
+      </div>
+    </section>
   </div>
 </div>
 </main>
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div class="footer-brand">
-      <a class="brand" href="/" aria-label="Pasteroll home"><img src="/assets/favicon-64.png" width="28" height="28" alt=""><span>pasteroll</span></a>
-      <p>A clipboard history for Windows and Linux. Open source under MIT or Apache-2.0.</p>
+      <a class="brand" href="/" aria-label="Pasteroll home">
+        <img src="/assets/favicon-64.png" width="28" height="28" alt="">
+        <span>pasteroll</span>
+      </a>
+      <p>Local, encrypted clipboard history you scroll at the pointer. Single native Rust executable for Windows 10/11 and Linux.</p>
+      <p class="footer-tech">Release key ECDSA P-256: <code>4c78c3487cccaa16</code></p>
     </div>
     <div class="footer-links">
-      <div><h2>Use Pasteroll</h2><a href="/features/">Features</a><a href="/download/">Download</a><a href="/guide/">Guide</a></div>
-      <div><h2>Source</h2><a href="/changelog/">Release notes</a><a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub</a><a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report a bug</a></div>
-      <div><h2>Policies</h2><a href="/privacy/">Privacy</a><a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">Security</a><a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">License</a></div>
+      <div>
+        <h2>Product</h2>
+        <a href="/features/">Features &amp; workflows</a>
+        <a href="/download/">Downloads &amp; SHA-256</a>
+        <a href="/guide/">Install &amp; shortcut guide</a>
+        <a href="/guide/#agents">MCP agent brain</a>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <a href="/changelog/">Release changelog</a>
+        <a href="https://github.com/qpd-v/pasteroll" rel="noopener">GitHub repository ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/issues" rel="noopener">Report an issue ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/RELEASING.md" rel="noopener">Build &amp; release docs ↗</a>
+      </div>
+      <div>
+        <h2>Trust &amp; Legal</h2>
+        <a href="/privacy/">Privacy &amp; disk layout</a>
+        <a href="/privacy/#threat-model">Threat model</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/SECURITY.md" rel="noopener">SECURITY.md ↗</a>
+        <a href="https://github.com/qpd-v/pasteroll/blob/main/LICENSE-MIT" rel="noopener">MIT / Apache-2.0</a>
+      </div>
     </div>
     <div class="footer-bottom">
-      <p>Pasteroll 0.1.0-beta.27 · MIT or Apache-2.0</p>
+      <p>Pasteroll <code>0.1.0-beta.27</code> · Published 2026-12-19 · Dual-licensed under MIT or Apache-2.0</p>
+      <p>Zero telemetry · Zero external requests on this site (<code>default-src 'none'</code>)</p>
     </div>
   </div>
 </footer>
+<div class="lightbox" id="media-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-bar">
+      <p class="lightbox-title" id="lightbox-caption">Preview</p>
+      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close preview">Esc · Close</button>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+  </div>
+</div>
 <script src="/script.js" defer></script>
 </body>
 </html>

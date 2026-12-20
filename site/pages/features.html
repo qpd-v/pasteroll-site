@@ -1,27 +1,174 @@
-<section class="page-hero"><div class="shell"><h1>What the carousel can do with a copied clip</h1><p class="lede">The carousel opens over the window you are using with your newest clips. Search by text or file name, keep favorite tiles, join text or file clips, edit a picture, or let a coding agent read rolls you share.</p></div></section>
-<nav class="page-index shell" aria-label="Feature sections"><a href="#find">Search and partial paste</a><a href="#keep">Favorite tiles and rolls</a><a href="#compose">Multi-paste</a><a href="#images">Image editor and OCR</a><a href="#agents">Coding agents</a></nav>
+<section class="page-hero compact">
+  <div class="shell">
+    <p class="eyebrow">Capabilities &amp; Controls</p>
+    <h1>Everything the carousel does with a copied clip</h1>
+    <p class="lede">From instant wheel scrolling and word-level partial paste to saved multi-image batches, local 68-megapixel screenshot editing, on-device OCR, and opt-in MCP sharing.</p>
+  </div>
+</section>
 
-<section class="section feature-section" id="find"><div class="shell feature-row">
-  <div class="feature-copy"><h2>The search matches clip text and file names</h2><p>The carousel opens at the pointer with your newest clips. Turn the wheel, use the arrow keys, or type to search text and file names. Filter by Text, Document, Image, Video, Audio, Compressed or Favorites.</p><ul class="checks"><li>Open a long clip in the expanded viewer and use Find to jump to a word or phrase.</li><li>Double-click a word, then keep holding and drag to extend the selection. Double-click the clip header or blank space beneath its content to paste.</li><li>New image copies are read with local OCR, so search also finds words inside pictures. Image OCR can be turned off in Settings, and older images are scanned only when you ask.</li><li>Circle an area of a picture for local OCR; extracted text returns to your history.</li></ul><a class="text-link" href="/guide/#shortcuts">See shortcuts, including Ctrl+S to save <span aria-hidden="true">→</span></a></div>
-  <div class="feature-media"><figure class="app-frame"><img src="/assets/shots/carousel.png" width="520" height="440" alt="Pasteroll carousel with synthetic clipboard items"><figcaption>The carousel over another window.</figcaption></figure><figure class="app-frame"><img src="/assets/shots/viewer.png" width="1280" height="720" alt="Expanded viewer showing a diagram and its toolbar"><figcaption>The viewer with find, save and OCR controls.</figcaption></figure></div>
-</div></section>
+<div class="subnav-bar">
+  <nav class="page-index shell" aria-label="Feature sections">
+    <a href="#find">Search, Viewer &amp; OCR</a>
+    <a href="#keep">Favorites, Rolls &amp; Pin-open</a>
+    <a href="#compose">Multi-paste &amp; Batches</a>
+    <a href="#images">Image Editor (68 MP)</a>
+    <a href="#agents">Agent Brain (MCP)</a>
+  </nav>
+</div>
 
-<section class="section feature-section alt" id="keep"><div class="shell feature-row">
-  <div class="feature-copy"><h2>Favorite tiles above the list, rolls on either side of Main</h2><p>Favorites stay until you remove them and appear as tiles above the list, with a preview and a color you choose.</p><ul class="checks"><li>Rolls are separate collections you move between from left to right; Main always holds the full history.</li><li>Drag the carousel by an empty margin, then pin it open with Ctrl+K while you work elsewhere.</li><li>No Bloat shows only the current clip while the keyboard features remain available.</li></ul><a class="text-link" href="/guide/#keeping">Set up favorites and rolls <span aria-hidden="true">→</span></a></div>
-  <div class="feature-media"><figure class="app-frame"><img src="/assets/shots/favorites.png" width="520" height="440" alt="Pasteroll showing a favorite tile and saved clip"><figcaption>A favorite appears as a tile and stays in the history.</figcaption></figure></div>
-</div></section>
+<section class="section" id="find">
+  <div class="shell feature-row">
+    <div class="feature-copy">
+      <p class="eyebrow">01 · Search, Partial Paste &amp; Expanded Viewer</p>
+      <h2>Search clip text, filenames, and words inside screenshots</h2>
+      <p>Summon the carousel at the pointer with <kbd>Ctrl</kbd><kbd>Shift</kbd>+middle-click. Scroll with the wheel or arrow keys, press <kbd>Tab</kbd> to filter by media type (Text, Document, Image, Video, Audio, Compressed, Favorites, or custom extension filters), or start typing to search immediately.</p>
+      <ul class="checks">
+        <li><strong>Word-level partial paste:</strong> double-click a word or drag across part of a preview, then press <kbd>Enter</kbd> to paste only that excerpt.</li>
+        <li><strong>Quick save (<kbd>Ctrl+S</kbd>):</strong> save the active clip directly from the carousel as <code>.txt</code>, a newline path list, or a PNG without opening the viewer.</li>
+        <li><strong>Automatic local OCR:</strong> new image clips are recognized locally in the background and stored encrypted so carousel search matches words inside screenshots.</li>
+        <li><strong>Expanded viewer (<kbd>Ctrl+E</kbd>):</strong> inspect long logs with <kbd>Ctrl+F</kbd> find and word-wrap, or pan and 1:1-zoom high-res diagrams with freehand lasso OCR.</li>
+      </ul>
+      <a class="text-link" href="/guide/#shortcuts">Browse all carousel &amp; viewer keys <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="feature-media">
+      <figure class="app-frame">
+        <div class="app-frame-media">
+          <video id="vid-feat-viewer" data-demo-video src="/assets/media/viewer.mp4" poster="/assets/shots/viewer.png" autoplay loop muted playsinline width="1280" height="720"></video>
+        </div>
+        <figcaption>
+          <span>Find a screenshot by OCR text, expand to 1:1 pixels, extract text &amp; paste.</span>
+          <div class="stage-controls">
+            <button class="stage-btn" type="button" data-video-toggle="vid-feat-viewer">Pause</button>
+            <button class="stage-btn" type="button" data-expand-src="/assets/media/viewer.mp4" data-expand-kind="video" data-expand-title="Expanded viewer: 1:1 zoom &amp; live local OCR">Larger view</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<section class="section feature-section" id="compose"><div class="shell feature-row">
-  <div class="feature-copy"><h2>Paste several images, or join text clips</h2><p>Ctrl+click an inactive clip to select it together with the active clip. Or turn on Multi-paste with its button to start with no selection, then select the clips you want. Image clips paste as separate attachments or inline images. For text and file clips, paste a joined result with separators, list styles and ordering.</p><ul class="checks"><li>Ctrl+click starts Multi-paste with the active and clicked clips. The Multi-paste button starts empty; only selected clips are highlighted. Ctrl+Shift+click chooses a range. Image and text selections can be pasted together.</li><li>Click a chat composer and a mixed selection pastes its text first, then the images and files as attachments, with no menu. Ctrl+E stays available for options.</li><li>Right-click a clip and choose Replay last batch to send the last batch somewhere else, or Edit last batch to reorder clips, remove one or replace the prompt before pasting.</li><li>Each paste is saved in history as a batch with thumbnails and text. Select it and click a destination to paste the same images and text again.</li><li>Image batches support up to 32 images and 24 MB. Ctrl+E opens Attachments / Inline images and order options. Select images separately from text/file clips; receiving-app support varies.</li></ul><a class="text-link" href="/guide/#multi-paste">Follow the multi-paste steps <span aria-hidden="true">→</span></a></div>
-  <div class="feature-media"><figure class="app-frame"><img src="/assets/shots/multi-paste.png" width="520" height="440" alt="Three clips selected for multi-paste"><figcaption>Three clips chosen for one paste.</figcaption></figure></div>
-</div></section>
+<section class="section alt" id="keep">
+  <div class="shell feature-row">
+    <div class="feature-copy">
+      <p class="eyebrow">02 · Organization &amp; Window Modes</p>
+      <h2>Favorite tiles above the list, project rolls left and right</h2>
+      <p>Keep long-lived snippets exempt from history limits without cluttering daily clipboard scrolling.</p>
+      <ul class="checks">
+        <li><strong>Color-coded favorite tiles (<kbd>Ctrl+F</kbd>):</strong> favorites appear as compact square tiles between the search bar and list—hover for a live preview, click to paste, right-click to assign a tile color.</li>
+        <li><strong>Rolls (<kbd>Ctrl+Left</kbd> / <kbd>Ctrl+Right</kbd> or tilt-wheel):</strong> slide horizontally between <code>Main</code>, built-in <code>LEFT</code> and <code>RIGHT</code>, optional <code>Most used</code> and <code>Images</code> rolls, or custom named rolls.</li>
+        <li><strong>Drag &amp; Pin open (<kbd>Ctrl+K</kbd>):</strong> drag any empty margin to reposition the carousel, then pin it above other windows while your keyboard and wheel stay focused on your editor.</li>
+        <li><strong>Complete vs. No Bloat:</strong> switch to <em>No Bloat</em> for a compact single-clip card with zero list chrome while retaining every keyboard shortcut.</li>
+      </ul>
+      <a class="text-link" href="/guide/#keeping">Configure rolls, shortcuts &amp; tilt-wheel <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="feature-media">
+      <figure class="app-frame">
+        <div class="app-frame-media">
+          <img src="/assets/shots/favorites.png" width="520" height="440" alt="Pasteroll showing a favorite image tile above the clip card">
+        </div>
+        <figcaption>
+          <span>Favorite tiles sit above the active clip and never expire under history limits.</span>
+          <button class="stage-btn" type="button" data-expand-src="/assets/shots/favorites.png" data-expand-kind="image" data-expand-title="Favorite tile and active clip card">Larger view</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<section class="section feature-section alt" id="images"><div class="shell feature-row">
-  <div class="feature-copy"><h2>Ctrl+click the current image to edit it</h2><p>With Multi-paste off and no selection, Ctrl+click the current image clip to open Advanced Image Paste, or Ctrl+click an inactive image to open a tabbed editor for all selected images. To choose the destination before editing, select an image and Ctrl+click the desktop or a window.</p><ul class="checks"><li>Crop, resize, rotate, flip, round corners, add a shadow, outline or padding, and remove or fill the background.</li><li>Draw with a pen, brush, circle, arrow or text, with undo and redo. Zoom with the mouse wheel, or the zoom-out, zoom-in, Fit and Actual size icons. The percentage is a separate read-only display; Alt+drag pans while cropping or drawing.</li><li>Save a fresh PNG, JPG, WebP or BMP, or paste the picture, its path or its file name. Batch tabs can save every edited image and paste all paths.</li><li>Windows captures tall full-page and 4K/HiDPI clipboard screenshots up to 68 megapixels and 64 MB per clip.</li></ul><a class="text-link" href="/guide/#images">Read the image guide <span aria-hidden="true">→</span></a></div>
-  <div class="feature-media"><figure class="app-frame"><img src="/assets/shots/editor.png" width="1080" height="703" alt="Pasteroll image editor with crop, shadow and drawing controls"><figcaption>The editor with a synthetic test picture.</figcaption></figure></div>
-</div></section>
+<section class="section" id="compose">
+  <div class="shell feature-row">
+    <div class="feature-copy">
+      <p class="eyebrow">03 · Multi-Paste &amp; Saved Batches</p>
+      <h2>Combine prompts, files, and screenshots—and replay batches later</h2>
+      <p><kbd>Ctrl</kbd>+click any inactive clip to enter Multi-paste with both the active and clicked clips selected (or toggle <kbd>Ctrl+M</kbd>). Every multi-paste is saved in encrypted history as a reusable <strong>Batch</strong> with full-resolution images.</p>
+      <div class="table-wrap" aria-label="Multi-paste destination modes">
+        <table>
+          <thead><tr><th>Mode (<kbd>Ctrl+E</kbd>)</th><th>How it pastes</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr><td class="mono-cell">Chat (auto)</td><td>Pastes text first, then attaches images/files in separate steps</td><td>ChatGPT, Codex, Google Antigravity</td></tr>
+            <tr><td class="mono-cell">Inline</td><td>Ordered HTML with embedded images + plain-text fallback</td><td>Docs, rich-text &amp; email editors</td></tr>
+            <tr><td class="mono-cell">Files</td><td>Attaches selected images (via private <code>paste-cache</code>) &amp; files</td><td>File upload targets &amp; messengers</td></tr>
+            <tr><td class="mono-cell">Paths</td><td>Writes PNGs to your configured image folder &amp; pastes quoted paths</td><td>Terminals, scripts &amp; CLI agents</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="checks">
+        <li><strong>Replay &amp; Edit last batch:</strong> right-click any clip to replay the last batch into another window, or open <em>Edit last batch…</em> to reorder items or swap in a revised prompt.</li>
+        <li><strong>Up to 32 clips / 24 MB per batch:</strong> text-only selections also support custom separators (newline, comma, tab, space) and numbered or bulleted list formatting.</li>
+      </ul>
+    </div>
+    <div class="feature-media">
+      <figure class="app-frame">
+        <div class="app-frame-media">
+          <video id="vid-feat-multi" data-demo-video src="/assets/media/multipaste.mp4" poster="/assets/shots/multi-paste.png" loop muted playsinline preload="metadata" width="1280" height="720"></video>
+        </div>
+        <figcaption>
+          <span>Select prompt + charts, paste into chat, and replay the saved Batch later.</span>
+          <div class="stage-controls">
+            <button class="stage-btn" type="button" data-video-toggle="vid-feat-multi">Play</button>
+            <button class="stage-btn" type="button" data-expand-src="/assets/media/multipaste.mp4" data-expand-kind="video" data-expand-title="Multi-paste into chat &amp; saved batch replay">Larger view</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<section class="section feature-section" id="agents"><div class="shell feature-row">
-  <div class="feature-copy"><h2>A local, read-only MCP server for the rolls you share</h2><p>The optional agent brain is a local, read-only MCP server. Claude Code, Codex and OpenCode can each start their own copy against the same encrypted history. No port is opened and Pasteroll sends nothing itself.</p><ul class="checks"><li>Turn it on with <code>pasteroll brain on</code> and share a roll with <code>pasteroll brain add Work</code>.</li><li>The available tools list, read and search shared rolls; none can write, copy, paste or delete.</li><li>Images are off by default, request limits apply, and the brain stays off until you enable it.</li><li>A harness that reads a clip may send it to its model provider. Read the <a href="/privacy/#agents">MCP privacy details</a>.</li></ul></div>
-  <div class="feature-media"><div class="diagram-frame"><div class="diagram-node">Selected rolls</div><span class="diagram-arrow" aria-hidden="true">↓</span><div class="diagram-node accent">Local MCP server</div><span class="diagram-arrow" aria-hidden="true">↓</span><div class="diagram-node">Your harness</div><p>The server starts when you ask and reads only the rolls you share.</p></div></div>
-</div></section>
+<section class="section alt" id="images">
+  <div class="shell feature-row">
+    <div class="feature-copy">
+      <p class="eyebrow">04 · Advanced Image Paste &amp; 68 MP Capture</p>
+      <h2>Non-destructive screenshot editing and 4K full-page support</h2>
+      <p>With Multi-paste off, <kbd>Ctrl</kbd>+click the active image (or hold <kbd>Ctrl</kbd> while clicking your destination) to open Advanced Image Paste. With multiple images selected, <kbd>Ctrl</kbd>+click opens a tabbed batch editor.</p>
+      <ul class="checks">
+        <li><strong>68-megapixel &amp; 64 MB capture (Windows <code>beta.27</code>):</strong> captures tall full-page browser stitches and 4K/HiDPI screenshots in a single decode pass, storing opaque DIBs as compact 24-bit RGB PNGs.</li>
+        <li><strong>Geometry &amp; styling:</strong> locked-ratio or freehand crop, pixel/percent resize, arbitrary rotation, rounded corners, outline, drop shadow, padding, and edge-connected background removal or fill.</li>
+        <li><strong>Annotations &amp; presets:</strong> draw with pen, soft brush, circle, arrow, and multi-color installed fonts with undo/redo. Save non-crop styling as named presets.</li>
+        <li><strong>Flexible output:</strong> export PNG, JPEG, lossless WebP, or BMP—and paste the edited image directly, its saved file path, or its filename.</li>
+      </ul>
+      <a class="text-link" href="/guide/#images">Image editor controls &amp; zoom shortcuts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="feature-media">
+      <figure class="app-frame">
+        <div class="app-frame-media">
+          <video id="vid-feat-editor" data-demo-video src="/assets/media/editor.mp4" poster="/assets/shots/editor.png" loop muted playsinline preload="metadata" width="1280" height="720"></video>
+        </div>
+        <figcaption>
+          <span>Summon Carousel, Ctrl+click an image, crop, draw arrow &amp; text, round corners + shadow &amp; paste.</span>
+          <div class="stage-controls">
+            <button class="stage-btn" type="button" data-video-toggle="vid-feat-editor">Play</button>
+            <button class="stage-btn" type="button" data-expand-src="/assets/media/editor.mp4" data-expand-kind="video" data-expand-title="Advanced Image Paste: crop, annotate &amp; shadow">Larger view</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="agents">
+  <div class="shell split-2">
+    <div class="feature-copy">
+      <p class="eyebrow">05 · Local Coding Agent Integration</p>
+      <h2>Read-only stdio MCP server for curated context rolls</h2>
+      <p>Instead of pasting the same architecture notes, error traces, or file lists across Claude Code, Codex, and OpenCode sessions, move them into a shared roll (such as <code>Work</code>) and let each harness query it locally over stdio.</p>
+      <ul class="checks">
+        <li><strong>Four read-only tools:</strong> <code>brain_status</code>, <code>brain_read</code>, <code>brain_search</code>, and <code>brain_get</code>.</li>
+        <li><strong>Concurrent access via SQLite WAL:</strong> multiple coding agents can query the encrypted database simultaneously without locking the UI or opening network sockets.</li>
+        <li><strong>Live roll toggling:</strong> <code>pasteroll brain add/remove &lt;Roll&gt;</code> updates access on the very next tool call.</li>
+      </ul>
+      <a class="text-link" href="/guide/#agents">Setup commands &amp; config limits <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>MCP Tool / Setting</th><th>Behavior &amp; Safety Cap</th></tr></thead>
+        <tbody>
+          <tr><td class="mono-cell">brain_status</td><td>Lists shared roll names, clip counts &amp; active size limits</td></tr>
+          <tr><td class="mono-cell">brain_read</td><td>Reads newest clips from a shared roll (capped by <code>max_clips</code>)</td></tr>
+          <tr><td class="mono-cell">brain_search</td><td>Case-insensitive search restricted strictly to shared rolls</td></tr>
+          <tr><td class="mono-cell">brain_get</td><td>Fetches one clip by ID; refuses any ID outside shared rolls</td></tr>
+          <tr><td class="mono-cell">include_images</td><td><code>false</code> by default; requires explicit opt-in &amp; <code>max_image_kb</code> fit</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
