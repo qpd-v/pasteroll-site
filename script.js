@@ -40,7 +40,7 @@
       if (event.target.closest('a')) setMenu(false);
     });
     if (window.matchMedia) {
-      var desktop = window.matchMedia('(min-width: 741px)');
+      var desktop = window.matchMedia('(min-width: 861px)');
       var onResize = function (e) { if (e.matches) setMenu(false); };
       if (desktop.addEventListener) desktop.addEventListener('change', onResize);
     }
@@ -79,7 +79,10 @@
         var match = tab.getAttribute('aria-controls') === targetId;
         tab.setAttribute('aria-selected', match ? 'true' : 'false');
         tab.tabIndex = match ? 0 : -1;
-        if (match && focusTab) tab.focus();
+        if (match) {
+          if (focusTab) tab.focus();
+          if (tab.scrollIntoView) tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        }
       });
       panels.forEach(function (panel) {
         var match = panel.id === targetId;

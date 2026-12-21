@@ -141,12 +141,13 @@ pasteroll run</code></pre>
 
     <section id="images">
       <h2>8. Advanced Image Paste &amp; local OCR</h2>
-      <p>Windows <code>0.1.0-beta.27</code> supports clipboard screenshots up to <strong>68 megapixels</strong> and defaults new installs to <strong>64 MB per clip / 1 GB total</strong>. If you upgraded from an earlier release with an existing <code>config.toml</code> still set to 16 MB, raise it in Settings or via CLI (below). Background Image OCR can be toggled off, run on demand over older images, or cleared in Settings.</p>
+      <p>Windows <code>0.1.0-beta.27+</code> supports clipboard screenshots up to <strong>68 megapixels</strong> and defaults new installs to <strong>64 MB per clip / 1 GB total</strong>. If you upgraded from an earlier release with an existing <code>config.toml</code> still set to 16 MB, raise it in Settings or via CLI (below).</p>
+      <p><strong>How local OCR works (why the binary stays ~7 MB):</strong> Pasteroll does not bundle or download an OCR model. On Windows, it uses the built-in <code>Windows.Media.Ocr</code> engine included with your Windows language pack (works offline out of the box). On Linux, it pipes images locally to <code>tesseract-ocr</code> if you install it (<code>sudo apt install tesseract-ocr</code>). Background Image OCR can be toggled off, run on demand over older images, or cleared in Settings.</p>
     </section>
 
     <section id="agents">
       <h2>9. MCP agent setup</h2>
-      <p>On currently published builds (Windows <code>{{windows_setup_ver}}</code> / Linux <code>{{linux_archive_ver}}</code>), MCP is off by default but the default allowlist includes <code>Main</code>. Always inspect permissions, disable sharing, remove <code>Main</code>, select only your intended roll, and verify with <code>pasteroll brain status</code> before enabling:</p>
+      <p>On Windows <code>{{windows_setup_ver}}</code>, Agent access starts off with zero shared rolls (enabling alone shares nothing); select clips and press <kbd>Ctrl+Shift+A</kbd> (<em>Share with agent…</em>) for a temporary encrypted handoff. On Linux <code>{{linux_archive_ver}}</code>, the default allowlist still preselects <code>Main</code>, so remove <code>Main</code> before enabling on Linux:</p>
       <div class="code-block">
         <span class="code-label">Enable &amp; inspect MCP (Windows beta.28+ · zero rolls shared by default)</span>
         <button class="copy" type="button" data-copy="pasteroll brain on

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the static Pasteroll site from reviewed source fragments."""
 from pathlib import Path
+import hashlib
 import html
 import json
 import re
@@ -11,8 +12,8 @@ SRC = ROOT / "site"
 PAGES = {
     "home": {
         "output": "index.html",
-        "title": "Pasteroll — Local clipboard history at your pointer",
-        "description": "Scroll back through copied text, files and images right at the pointer with Ctrl+Shift+middle-click. Encrypted locally, native Rust binary for Windows 10/11 and Linux.",
+        "title": "Pasteroll — Local clipboard history for Windows and Linux",
+        "description": "Find and paste anything from your clipboard history on Windows and Linux. Encrypted locally, with search, image OCR, multi-paste, and a built-in image editor.",
         "path": "/",
         "nav": "home",
     },
@@ -182,7 +183,7 @@ def footer(release):
         <img src="/assets/favicon-64.png" width="28" height="28" alt="">
         <span>pasteroll</span>
       </a>
-      <p>Local, encrypted clipboard history you scroll at the pointer. Single native Rust executable for Windows 10/11 and Linux.</p>
+      <p>Local, encrypted clipboard history for Windows 10/11 and Linux. Single native Rust executable.</p>
       <p class="footer-tech">Release key ECDSA P-256: <code>4c78c3487cccaa16</code></p>
     </div>
     <div class="footer-links">
@@ -239,12 +240,19 @@ def software_application_ld(release):
         "softwareHelp": "https://pasteroll.com/agents/",
         "license": "https://opensource.org/license/mit",
         "isAccessibleForFree": True,
-        "description": "Local encrypted clipboard history at the pointer for Windows and Linux, with an optional read-only local MCP server over stdio.",
+        "description": "Local encrypted clipboard history for Windows and Linux, with search, image OCR, multi-paste, a built-in image editor, and an optional read-only local MCP server over stdio.",
     }
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + '\n</script>\n'
 
 
-def layout(meta, body, release):
+def asset_ver(rel_path):
+    p = ROOT / rel_path
+    if not p.is_file():
+        return "1"
+    return hashlib.sha256(p.read_bytes()).hexdigest()[:8]
+
+
+def layout(meta, body, release, css_v, js_v):
     canonical = "https://pasteroll.com" + meta["path"]
     robots = '<meta name="robots" content="noindex">\n' if meta.get("robots") else ""
     ld_json = software_application_ld(release) if meta["path"] == "/" else ""
@@ -267,14 +275,14 @@ def layout(meta, body, release):
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="https://pasteroll.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v={css_v}">
 {ld_json}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {header(meta["nav"], release)}
 <main id="main">{body}</main>
 {footer(release)}
-<script src="/script.js" defer></script>
+<script src="/script.js?v={js_v}" defer></script>
 </body>
 </html>
 '''
@@ -338,11 +346,11 @@ def build_agent_setup_tabs(prefix):
     ])
     return f'''<div class="code-tabs" data-tab-group>
       <div class="code-tablist" role="tablist" aria-label="MCP client setup">
-        <button class="code-tab" role="tab" type="button" id="{prefix}tab-cli" aria-selected="true" aria-controls="{prefix}pane-cli">1. Enable &amp; Share</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-cli" aria-selected="true" aria-controls="{prefix}pane-cli">Enable &amp; Share</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-codex" aria-selected="false" aria-controls="{prefix}pane-codex" tabindex="-1">Codex</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-claude" aria-selected="false" aria-controls="{prefix}pane-claude" tabindex="-1">Claude Code</button>
         <button class="code-tab" role="tab" type="button" id="{prefix}tab-opencode" aria-selected="false" aria-controls="{prefix}pane-opencode" tabindex="-1">OpenCode</button>
-        <button class="code-tab" role="tab" type="button" id="{prefix}tab-chatgpt" aria-selected="false" aria-controls="{prefix}pane-chatgpt" tabindex="-1">ChatGPT desktop</button>
+        <button class="code-tab" role="tab" type="button" id="{prefix}tab-chatgpt" aria-selected="false" aria-controls="{prefix}pane-chatgpt" tabindex="-1">ChatGPT</button>
       </div>
 
       <div class="code-tabpanel" role="tabpanel" id="{prefix}pane-cli" aria-labelledby="{prefix}tab-cli">
@@ -501,6 +509,8 @@ def main():
     validate_release(release)
     releases = load("releases.json")
     entries, by_name = load_checksums()
+    css_v = asset_ver("styles.css")
+    js_v = asset_ver("script.js")
     for key, meta in PAGES.items():
         if key == "changelog":
             body = changelog_body(releases)
@@ -508,7 +518,7 @@ def main():
             body = render_fragment(key, release, entries, by_name)
         out = ROOT / meta["output"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(layout(meta, body, release), encoding="utf-8", newline="\n")
+        out.write_text(layout(meta, body, release, css_v, js_v), encoding="utf-8", newline="\n")
     (ROOT / "404.html").write_text(layout({
         "title": "Page not found — Pasteroll",
         "description": "There is no page at this address.",
@@ -526,7 +536,7 @@ def main():
     <a class="button" href="/agents/">Agents &amp; MCP</a>
     <a class="button quiet" href="/guide/">User guide</a>
   </div>
-</section>''', release), encoding="utf-8", newline="\n")
+</section>''', release, css_v, js_v), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8", newline="\n")
     (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8", newline="\n")
     print(f"built {len(PAGES) + 1} pages + llms.txt + sitemap.xml for {release['version']} ({len(entries)} checksum entries)")
